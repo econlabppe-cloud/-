@@ -39,6 +39,25 @@ export default function BenefitToggles({ result, toggles, setToggles, hasCar }) 
     <div className="space-y-2">
       <h3 className="text-sm font-bold text-slate-600 uppercase tracking-wide mb-3">שווי כלכלי — הטבות נוספות</h3>
 
+      <div className="flex items-center justify-between p-3 bg-white rounded-lg border-2 border-slate-200">
+        <span className="font-medium text-slate-700 inline-flex items-center gap-1.5">
+          גמל על החזרי הוצאות — הפרשת עובד
+          <InfoTooltip
+            title="גמל על החזרי הוצאות"
+            content={'על החזרי הוצאות (קצובת נסיעה, תקן רכב, אש"ל — למעט הגילומים) מופרשים לקופת גמל:\n\n• מעסיק: 5%\n• עובד: 5%–7% (לבחירת העובד)'}
+          />
+        </span>
+        <select
+          value={toggles.gemelEmployeePct ?? 5}
+          onChange={e => setToggles(prev => ({ ...prev, gemelEmployeePct: Number(e.target.value) }))}
+          className="font-bold font-mono border border-slate-300 rounded-lg px-2 py-1 bg-white"
+        >
+          <option value={5}>5%</option>
+          <option value={6}>6%</option>
+          <option value={7}>7%</option>
+        </select>
+      </div>
+
       {hasCar && (
         <BenefitToggle
           label="החזר ביטוח ואגרת רכב"
@@ -55,13 +74,13 @@ export default function BenefitToggles({ result, toggles, setToggles, hasCar }) 
 
       <BenefitToggle
         label="קרן השתלמות מעסיק"
-        sub={`${(7.5).toFixed(1)}% מהשכר הקובע`}
+        sub={`${(7.5).toFixed(1)}% משכר הבסיס`}
         value={studyFundEmployer}
         checked={toggles.includeStudyFund}
         onChange={v => setToggles(prev => ({ ...prev, includeStudyFund: v }))}
         info={{
           title: 'קרן השתלמות — הפרשת מעסיק',
-          content: 'המעסיק מפריש 7.5% מהשכר הפנסיוני לקרן השתלמות.\nהעובד מפריש 2.5% (מנוכה מהשכר).\n\nיתרונות הקרן:\n• פטורה ממס אחרי 6 שנות חיסכון\n• ניתן למשיכה לצרכי לימודים אחרי 3 שנים\n• מושקעת בשוק ההון ומניבה תשואה\n\nשכר קובע = שכר יסוד + שעות נוספות.'
+          content: 'המעסיק מפריש 7.5% מהשכר הפנסיוני לקרן השתלמות.\nהעובד מפריש 2.5% (מנוכה מהשכר).\n\nיתרונות הקרן:\n• פטורה ממס אחרי 6 שנות חיסכון\n• ניתן למשיכה לצרכי לימודים אחרי 3 שנים\n• מושקעת בשוק ההון ומניבה תשואה\n\nהפרשה על שכר הבסיס בלבד — לא על שעות נוספות וכוננויות.'
         }}
       />
 
@@ -73,19 +92,19 @@ export default function BenefitToggles({ result, toggles, setToggles, hasCar }) 
         onChange={v => setToggles(prev => ({ ...prev, includePension: v }))}
         info={{
           title: 'פנסיה — הפרשת מעסיק',
-          content: 'המעסיק מפריש 13.5% לקרן הפנסיה (מעבר לניכוי מהעובד).\n\nבשירות המדינה הפנסיה היא תקציבית (צוברת) — מובטחת לאחר 10+ שנות עבודה.\n\nשכר קובע = שכר יסוד + שעות נוספות.\n\nאינה מנוכה מהשכר — הפרשה נוספת של המעסיק.'
+          content: 'המעסיק מפריש 13.5% לקרן הפנסיה (מעבר לניכוי מהעובד).\n\nבשירות המדינה הפנסיה היא תקציבית (צוברת) — מובטחת לאחר 10+ שנות עבודה.\n\nשכר קובע = שכר יסוד + שעות נוספות + כוננויות.\n\nאינה מנוכה מהשכר — הפרשה נוספת של המעסיק.'
         }}
       />
 
       <BenefitToggle
         label="דמי הבראה"
-        sub={`${result.recoveryDays} ימים × 374 ₪ ÷ 12`}
+        sub={`${result.recoveryDays} ימים × ${result.recoveryDayRate} ₪ ÷ 12`}
         value={recoveryPay}
         checked={toggles.includeRecovery}
         onChange={v => setToggles(prev => ({ ...prev, includeRecovery: v }))}
         info={{
           title: 'דמי הבראה',
-          content: `תשלום שנתי לפי שנות ותק (מחולק ל-12 חודשים):\n• שנה 1–2: 5 ימים\n• שנה 3: 6 ימים\n• שנה 4–10: 7 ימים\n• שנה 11–15: 8 ימים\n• שנה 16–19: 9 ימים\n• שנה 20+: 12 ימים\n\nשיעור יומי: 374 ₪ (2025).`
+          content: `תשלום שנתי לפי שנות ותק (מחולק ל-12 חודשים):\n• שנה 1–2: 5 ימים\n• שנה 3: 6 ימים\n• שנה 4–10: 7 ימים\n• שנה 11–15: 8 ימים\n• שנה 16–19: 9 ימים\n• שנה 20+: 12 ימים\n\nשיעור יומי במגזר הציבורי: 511.6 ₪ (2026, חוזר הממונה על השכר).\n\nעל ההבראה מופרשים פנסיה, פיצויים וקרן השתלמות כמו על שכר הבסיס.`
         }}
       />
 
@@ -97,19 +116,19 @@ export default function BenefitToggles({ result, toggles, setToggles, hasCar }) 
         onChange={v => setToggles(prev => ({ ...prev, includeClothing: v }))}
         info={{
           title: 'קצובת ביגוד',
-          content: '206 ₪/חודש — פיצוי על הוצאות ביגוד מקצועי/אחיד.\n\nניתן לכל עובדי המדינה ואינו ממוסה.'
+          content: '206 ₪/חודש — פיצוי על הוצאות ביגוד מקצועי/אחיד.\n\nמופרש עליו לקופת גמל (5% מעסיק, 5%–7% עובד) ולקרן השתלמות.\n\nניתן לכל עובדי המדינה.'
         }}
       />
 
       <BenefitToggle
         label="מתנות (ראש השנה / פסח)"
-        sub="100 ₪/חודש ממוצע"
+        sub="50 ₪/חודש ממוצע (600 ₪ בשנה)"
         value={gifts}
         checked={toggles.includeGifts}
         onChange={v => setToggles(prev => ({ ...prev, includeGifts: v }))}
         info={{
           title: 'מתנות חג',
-          content: '200 ₪ לחג (ראש השנה ופסח) = 400 ₪/שנה ≈ 100 ₪/חודש ממוצע.\n\nמוגבל בתקרה הפטורה ממס.'
+          content: 'המדינה משלמת 600 ₪ בשנה = 50 ₪/חודש ממוצע.\n\nהשי נזקף כהכנסה לצורכי מס הכנסה וביטוח לאומי.'
         }}
       />
 
@@ -121,7 +140,7 @@ export default function BenefitToggles({ result, toggles, setToggles, hasCar }) 
         onChange={v => setToggles(prev => ({ ...prev, inclCibus: v }))}
         info={{
           title: 'סיבוס / ארוחות בעבודה',
-          content: '30 ₪ ליום עבודה × 20 ימים = 600 ₪/חודש.\n\nמימון ארוחות דרך כרטיס סיבוס/מידנס.\nפטור ממס עד התקרה הקבועה.'
+          content: '30 ₪ ליום עבודה × 20 ימים = 600 ₪/חודש.\n\nמימון ארוחות דרך כרטיס סיבוס/מידנס.\nהארוחות נזקפות כהכנסה לצורכי מס הכנסה וביטוח לאומי.'
         }}
       />
 
@@ -133,7 +152,7 @@ export default function BenefitToggles({ result, toggles, setToggles, hasCar }) 
         onChange={v => setToggles(prev => ({ ...prev, inclPhone: v }))}
         info={{
           title: 'קצובת טלפון',
-          content: '130 ₪/חודש — החזר הוצאות שימוש בטלפון נייד לצרכי עבודה.\n\nניתן לפי נהלי המשרד.'
+          content: '130 ₪/חודש — החזר הוצאות שימוש בטלפון נייד לצרכי עבודה.\n\nמחצית מהשווי נזקפת כהכנסה לצורכי מס.\n\nניתן לפי נהלי המשרד.'
         }}
       />
 

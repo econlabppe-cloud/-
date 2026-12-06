@@ -226,6 +226,7 @@ export default function SalaryCalculatorPage() {
     includeGifts: true,
     inclCibus: true,
     inclPhone: true,
+    gemelEmployeePct: 5,
   });
 
   // Results
@@ -491,7 +492,8 @@ export default function SalaryCalculatorPage() {
               </div>
 
               {/* Overtime */}
-              {/* אש"ל — ימי עבודה מעל 10 שעות */}
+              {/* אש"ל — כלכלה בשעות נוספות: רק בחוזים עם זכאות לשעות נוספות */}
+              {entitlements.overtime && (
               <div className="mb-4">
                 <label className="text-sm font-semibold text-slate-700 mb-1 flex items-center gap-1.5">
                   ימי עבודה מעל 10 שעות (אש״ל)
@@ -513,6 +515,7 @@ export default function SalaryCalculatorPage() {
                   </div>
                 )}
               </div>
+              )}
 
               {entitlements.overtime ? (
                 <div>
@@ -612,7 +615,7 @@ export default function SalaryCalculatorPage() {
               <SectionTitle icon={Ico.Coin} title="ותק והבראה" subtitle="חישוב ימי הבראה לפי שנות ותק" />
               <label className="text-sm font-semibold text-slate-700 mb-1 flex items-center gap-1.5">
                 שנות ותק
-                <InfoTooltip title="ותק והבראה" content={'שנות ותק משפיעות על:\n\n1. דמי הבראה:\n• 1–2 שנים: 5 ימים\n• 3 שנים: 6 ימים\n• 4–10: 7 ימים\n• 11–15: 8 ימים\n• 16–19: 9 ימים\n• 20+: 12 ימים\n\nשיעור יום הבראה: 374 ₪ (2025)'} />
+                <InfoTooltip title="ותק והבראה" content={'שנות ותק משפיעות על:\n\n1. דמי הבראה:\n• 1–2 שנים: 5 ימים\n• 3 שנים: 6 ימים\n• 4–10: 7 ימים\n• 11–15: 8 ימים\n• 16–19: 9 ימים\n• 20+: 12 ימים\n\nשיעור יום הבראה במגזר הציבורי: 511.6 ₪ (2026)'} />
               </label>
               <div className="flex items-center gap-3 mb-2">
                 <input type="range" min="0" max="25" value={recoveryYears}
@@ -625,7 +628,7 @@ export default function SalaryCalculatorPage() {
               </div>
               {result && (
                 <div className="bg-amber-50 border border-amber-200 rounded-lg p-3 text-sm flex justify-between">
-                  <span className="text-slate-600">{result.recoveryDays} ימי הבראה × 374 ₪:</span>
+                  <span className="text-slate-600">{result.recoveryDays} ימי הבראה × 511.6 ₪:</span>
                   <span className="font-bold text-amber-700">{Math.round(result.recoveryPay).toLocaleString()} ₪/חודש</span>
                 </div>
               )}

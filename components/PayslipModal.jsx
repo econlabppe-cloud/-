@@ -122,10 +122,13 @@ export default function PayslipModal({ onClose, result, contract, gradeLabel, to
               <PR code="0700" name="קבועות ברוטו — רכב שירות" qty="—" rate="—" total={fmt(R.carGrossFixed)} />
             )}
             {R.carNetFixed > 0 && (
-              <PR code="0750" name="קבועות נטו — רכב שירות (פטור ממס)" qty="—" rate="—" total={fmt(R.carNetFixed)} />
+              <PR code="0750" name="קבועות נטו — רכב שירות (ממוסה ומגולם)" qty="—" rate="—" total={fmt(R.carNetFixed)} />
             )}
             {R.carNetVariable > 0 && (
-              <PR code="0760" name="משתנות נטו — רכב שירות (500 ק״מ, פטור ממס)" qty="500 ק״מ" rate="—" total={fmt(R.carNetVariable)} />
+              <PR code="0760" name="משתנות נטו — רכב שירות (500 ק״מ, ממוסה ומגולם)" qty="500 ק״מ" rate="—" total={fmt(R.carNetVariable)} />
+            )}
+            {R.carGrossUpTax > 0 && (
+              <PR code="0770" name="גילום מס — תקן רכב" qty="—" rate="—" total={fmt(R.carGrossUpTax)} />
             )}
             {R.ashalPay > 0 && (
               <PR code="0570" name='אש"ל (ימי עבודה מעל 10 שעות)' qty="—" rate="—" total={fmt(R.ashalPay)} />
@@ -135,6 +138,15 @@ export default function PayslipModal({ onClose, result, contract, gradeLabel, to
             )}
             {R.mealAllowance > 0 && (
               <PR code="0590" name="דמי כלכלה" qty="—" rate="—" total={fmt(R.mealAllowance)} />
+            )}
+            {R.mealImputation > 0 && (
+              <PR code="1810" name="זקיפת ארוחות" qty="—" rate="—" total={fmt(R.mealImputation)} />
+            )}
+            {R.giftImputation > 0 && (
+              <PR code="1820" name="זקיפת שי לחג" qty="—" rate="—" total={fmt(R.giftImputation)} />
+            )}
+            {R.phoneImputation > 0 && (
+              <PR code="1830" name="זקיפת סלולר (50% מהשווי)" qty="—" rate="—" total={fmt(R.phoneImputation)} />
             )}
             {R.companyCarImputationNet > 0 && (
               <PR code="1800"
@@ -148,7 +160,7 @@ export default function PayslipModal({ onClose, result, contract, gradeLabel, to
         <div className="mx-4 mb-3 grid grid-cols-2 gap-2">
           <div className="bg-blue-50 border border-blue-200 rounded-xl p-3 text-center">
             <div className="text-xs text-blue-700 mb-1 font-bold">
-              {R.companyCarImputationNet > 0 ? `ברוטו שכר (מס על ${fmt(R.taxableGross)} ₪)` : 'ברוטו לחישוב'}
+              {(R.companyCarImputationNet > 0 || R.benefitsImputation > 0) ? `ברוטו שכר (מס על ${fmt(R.taxableGross)} ₪)` : 'ברוטו לחישוב'}
             </div>
             <div className="text-2xl font-black text-blue-800">{fmt(R.totalGross)} ₪</div>
           </div>
@@ -170,10 +182,19 @@ export default function PayslipModal({ onClose, result, contract, gradeLabel, to
           <thead><TR><TH ch="" /><TH ch="רכיב" /><TH ch="%" cls="w-14 text-center" /><TH ch="בסיס" cls="w-20 text-center" /><TH ch="סכום" cls="w-20 text-left" /></TR></thead>
           <tbody>
             <DR name="מס הכנסה" pct="—" base="—" total={fmt(R.incomeTax)} />
+            {R.savingsCredit > 0 && (
+              <DR name="זיכוי חיסכון (כלול במס ההכנסה — הפחתה ממס)" pct="35" base="—" total={fmt(R.savingsCredit)} />
+            )}
             <DR name="ביטוח לאומי + בריאות" pct="—" base="—" total={fmt(R.socialSecurity)} />
             <DR name={`פנסיה עובד (${(contract?.pensionEmployee * 100).toFixed(0)}%)`} pct={(contract?.pensionEmployee * 100).toFixed(0)} base={`${fmt(R.pensionableSalary)} ₪`} total={fmt(R.pensionDed)} />
-            <DR name={`קה״ש עובד (${(contract?.studyFundEmployee * 100).toFixed(1)}%)`} pct={(contract?.studyFundEmployee * 100).toFixed(1)} base={`${fmt(R.pensionableSalary)} ₪`} total={fmt(R.studyFundDed)} />
-            <DR name="דמי ארגון" pct="—" base="—" total={fmt(R.unionDues)} />
+            <DR name={`קה״ש עובד (${(contract?.studyFundEmployee * 100).toFixed(1)}%)`} pct={(contract?.studyFundEmployee * 100).toFixed(1)} base={`${fmt(R.studyFundBase)} ₪`} total={fmt(R.studyFundDed)} />
+            {R.gemelDed > 0 && (
+              <DR name={`גמל על החזרי הוצאות (${(R.gemelRate * 100).toFixed(0)}%)`} pct={(R.gemelRate * 100).toFixed(0)} base="—" total={fmt(R.gemelDed)} />
+            )}
+            <DR name="דמי חבר / טיפול ארגוני" pct="0.95" base={`עד ${fmt(Math.min(R.totalGross, 23407))} ₪`} total={fmt(R.unionFee)} />
+            {R.committeeDues > 0 && (
+              <DR name="דמי ועד עובדים" pct="—" base="—" total={fmt(R.committeeDues)} />
+            )}
           </tbody>
         </table>
 
@@ -183,8 +204,11 @@ export default function PayslipModal({ onClose, result, contract, gradeLabel, to
           <thead><TR><TH ch="" /><TH ch="רכיב" /><TH ch="%" cls="w-14 text-center" /><TH ch="בסיס" cls="w-20 text-center" /><TH ch="סכום" cls="w-20 text-left" /></TR></thead>
           <tbody>
             <DR name={`פנסיה מעסיק (${(contract?.pensionEmployer * 100).toFixed(0)}%)`} pct={(contract?.pensionEmployer * 100).toFixed(0)} base={`${fmt(R.pensionableSalary)} ₪`} total={fmt(R.pensionEmployer)} />
-            <DR name="פיצויים (8.33%)" pct="8.33" base={`${fmt(R.pensionableSalary)} ₪`} total={fmt(Math.round(R.pensionableSalary * 0.0833))} />
-            <DR name={`קה״ש מעסיק (${(contract?.studyFundEmployer * 100).toFixed(1)}%)`} pct={(contract?.studyFundEmployer * 100).toFixed(1)} base={`${fmt(R.pensionableSalary)} ₪`} total={fmt(R.studyFundEmployer)} />
+            <DR name={`פיצויים (${(R.severanceRate * 100).toFixed(0)}%)`} pct={(R.severanceRate * 100).toFixed(0)} base={`${fmt(R.pensionableSalary)} ₪`} total={fmt(R.severanceEmployer)} />
+            <DR name={`קה״ש מעסיק (${(contract?.studyFundEmployer * 100).toFixed(1)}%)`} pct={(contract?.studyFundEmployer * 100).toFixed(1)} base={`${fmt(R.studyFundBase)} ₪`} total={fmt(R.studyFundEmployer)} />
+            {R.gemelEmployer > 0 && (
+              <DR name="גמל מעסיק על החזרי הוצאות (5%)" pct="5" base="—" total={fmt(R.gemelEmployer)} />
+            )}
           </tbody>
         </table>
 

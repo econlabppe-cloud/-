@@ -2,7 +2,7 @@
 // SERVER ONLY
 
 import { NextResponse } from 'next/server';
-import { CONTRACTS, CAR_PACKAGES, LOCALITY_GROUPS, LOCALITY_MAP } from '../../../lib/contracts.js';
+import { CONTRACTS, CAR_PACKAGES, LOCALITY_GROUPS, LOCALITY_MAP, CONTRACT_ENTITLEMENTS } from '../../../lib/contracts.js';
 import { calcAll } from '../../../lib/calcAll.js';
 
 export const dynamic = 'force-dynamic';
@@ -51,6 +51,7 @@ export async function POST(request) {
     localityName = '',
     carEcoType = 'none',
     ashalDays = 0,
+    gemelEmployeePct = 5,
   } = body;
 
   // Validate contractId
@@ -103,13 +104,16 @@ export async function POST(request) {
     inclCibus: Boolean(inclCibus),
     inclPhone: Boolean(inclPhone),
     gradeHourlyRate: grade.hourlyRate || (grade.salary / 173.33),
-    hasOvertimeEntitlement: true,
+    // חוזים ללא זכאות לשעות נוספות — אין אש"ל/כלכלה בשעות נוספות
+    hasOvertimeEntitlement: CONTRACT_ENTITLEMENTS[contractId]?.overtime !== false,
     localityGroupData: (localityName && LOCALITY_MAP[localityName])
       ? LOCALITY_GROUPS[String(LOCALITY_MAP[localityName])]
       : null,
     mealAllowance: grade.mealAllowance || 0,
     carEcoType: ['hybrid','electric','none'].includes(carEcoType) ? carEcoType : 'none',
     ashalDays: Number(ashalDays) || 0,
+    // גמל על החזרי הוצאות: 5%–7% עובד (באחוזים שלמים בבקשה)
+    gemelEmployeePct: Math.min(7, Math.max(5, Number(gemelEmployeePct) || 5)) / 100,
   };
 
   const result = calcAll(grade.salary, contract, params);

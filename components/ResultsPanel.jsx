@@ -129,12 +129,12 @@ export default function ResultsPanel({ result, contract, showAnnual, setShowAnnu
           )}
           {R.carNet > 0 && (
             <ResultRow
-              label="החזר רכב שירות — פטור ממס (0750 + משתנות)"
-              value={R.carNet}
-              subValue={`קבועות נטו ${Math.round(R.carNetFixed).toLocaleString('he-IL')} ₪ + משתנות ${Math.round(R.carNetVariable).toLocaleString('he-IL')} ₪ — מוסף לנטו`}
+              label="החזר רכב שירות — נטו מגולם (0750 + משתנות)"
+              value={R.carGrossUp}
+              subValue={`נטו ${Math.round(R.carNet).toLocaleString('he-IL')} ₪ (קבועות ${Math.round(R.carNetFixed).toLocaleString('he-IL')} + משתנות ${Math.round(R.carNetVariable).toLocaleString('he-IL')}) + גילום מס ${Math.round(R.carGrossUpTax).toLocaleString('he-IL')} ₪`}
               info={{
-                title: 'החזר רכב שירות — רכיבי נטו',
-                content: 'שני רכיבים פטורים ממס המוסרפים ישירות לנטו:\n\nקבועות נטו (0750):\n• רמה א׳: 159 ₪ | ב׳: 238 ₪ | ג׳: 318 ₪ | ד׳: 387 ₪\n\nמשתנות נטו (500 ק״מ): 340 ₪ — זהה לכל הרמות\n\nשניהם אינם נכנסים לברוטו ואינם ממוסים.'
+                title: 'החזר רכב שירות — רכיבי נטו מגולמים',
+                content: 'רכיבי "הנטו" של תקן הרכב (קבועות נטו 0750 ומשתנות) אינם פטורים ממס: הם ממוסים ומגולמים.\n\nהמעסיק מגלם את המס, ביטוח לאומי ודמי הארגון, כך שהסכום שמגיע לעובד ללא ניכוי מס נשאר כפי שהוגדר — אך הברוטו, המס ועלות המעסיק גבוהים יותר.\n\nקבועות נטו (0750):\n• רמה א׳: 159 ₪ | ב׳: 238 ₪ | ג׳: 318 ₪ | ד׳: 387 ₪\n\nמשתנות נטו (500 ק״מ): 340 ₪ — זהה לכל הרמות\n\nעל החזרי הוצאות (ללא הגילום) מופרש לקופת גמל: 5% מעסיק, 5%–7% עובד.'
               }}
             />
           )}
@@ -169,25 +169,37 @@ export default function ResultsPanel({ result, contract, showAnnual, setShowAnnu
             />
           )}
 
+          {R.benefitsImputation > 0 && (
+            <ResultRow
+              label="זקיפת הטבות בעין (ארוחות, שי לחג, חצי סלולר)"
+              value={R.benefitsImputation}
+              subValue="מחויב במס בלבד — לא חלק מהברוטו"
+              info={{
+                title: 'זקיפת הטבות בעין',
+                content: 'הטבות שהמעסיק מממן נזקפות כהכנסה לצורכי מס הכנסה וביטוח לאומי, אך אינן משולמות במזומן:\n\n• ארוחות (סיבוס): מלוא הסכום\n• שי לחגים: מלוא הסכום (600 ₪ בשנה = 50 ₪ בחודש)\n• סלולר: מחצית מהשווי\n\nהמס נוכה מהשכר, ולכן הנטו נמוך מעט יותר מבלי שהברוטו יעלה.'
+              }}
+            />
+          )}
+
           <div className="border-t border-slate-200 mt-2 pt-2">
             <ResultRow label="ברוטו שכר" value={R.totalGross} highlight info={{
               title: 'ברוטו שכר',
-              content: 'סך כל רכיבי השכר הממוסים: שכר יסוד + שעות נוספות + קצובת נסיעה + כוננויות + פרמיה + מעונות.\n\nלא כולל:\n• החזר הוצאות רכב שירות (פטור ממס)\n• אש"ל (פטור ממס)\n• שווי שימוש ברכב צמוד (ממוסה בנפרד)'
+              content: 'סך כל רכיבי השכר הממוסים: שכר יסוד + שעות נוספות + קצובת נסיעה + כוננויות + פרמיה + מעונות + רכיבי נטו של תקן הרכב (מגולמים).\n\nלא כולל:\n• אש"ל (פטור ממס)\n• שווי שימוש ברכב צמוד והטבות בעין (נזקפים בנפרד)'
             }} />
-            {R.companyCarImputationNet > 0 && (
-              <ResultRow label="ברוטו לחישוב מס" value={R.taxableGross} subValue="כולל שווי שימוש ברכב" info={{
+            {(R.companyCarImputationNet > 0 || R.benefitsImputation > 0) && (
+              <ResultRow label="ברוטו לחישוב מס" value={R.taxableGross} subValue="כולל שווי שימוש והטבות בעין" info={{
                 title: 'ברוטו לחישוב מס',
-                content: 'הבסיס לחישוב מס הכנסה וביטוח לאומי:\nברוטו שכר + שווי שימוש ברכב נטו.\n\nהמס הגבוה יותר מנוכה מהשכר, כך שהנטו נמוך יותר — אך הרכב הוא הטבה בעין שמקזזת זאת.'
+                content: 'הבסיס לחישוב מס הכנסה וביטוח לאומי:\nברוטו שכר + שווי שימוש ברכב נטו + זקיפת הטבות בעין.\n\nהמס הגבוה יותר מנוכה מהשכר, כך שהנטו נמוך יותר — אך הרכב הוא הטבה בעין שמקזזת זאת.'
               }} />
             )}
           </div>
 
           <div className="text-xs font-bold text-slate-500 uppercase tracking-wide px-3 mt-4 mb-1">ניכויים</div>
           <ResultRow label="מס הכנסה" value={R.incomeTax} isNeg
-            subValue={`${R.points.toFixed(2)} נקודות זיכוי × 250 ₪ = ${Math.round(R.taxCreditValue).toLocaleString()} ₪`}
+            subValue={`${R.points.toFixed(2)} נקודות זיכוי × 250 ₪ = ${Math.round(R.taxCreditValue).toLocaleString()} ₪${R.savingsCredit > 0 ? ` | זיכוי חיסכון ${Math.round(R.savingsCredit).toLocaleString()} ₪` : ''}`}
             info={{
               title: 'מס הכנסה',
-              content: 'מחושב לפי מדרגות מס 2026 (מוצע) על הברוטו לחישוב מס.\n\nמדרגות (חודשי):\n• עד 7,010 ₪ → 10%\n• 7,011–10,060 → 14%\n• 10,061–19,000 → 20%\n• 19,001–25,100 → 31%\n• 25,101–46,690 → 35%\n• 46,691–60,317 → 47%\n• מעל 60,317 → 50%\n\nנקודות זיכוי מפחיתות את המס:\n• גבר: 2.25 נקודות | אשה: 2.75\n• תואר אקדמי: +1 נקודה\n• ילד 0: 2.5 | גיל 1–2: 4.5 | גיל 3: 3.5 | גיל 4–5: 2.5 | גיל 6–17: אמא 2 / אבא 1\n• כל נקודה שווה 250 ₪/חודש'
+              content: 'מחושב לפי מדרגות מס 2026 (מוצע) על הברוטו לחישוב מס.\n\nמדרגות (חודשי):\n• עד 7,010 ₪ → 10%\n• 7,011–10,060 → 14%\n• 10,061–19,000 → 20%\n• 19,001–25,100 → 31%\n• 25,101–46,690 → 35%\n• 46,691–60,317 → 47%\n• מעל 60,317 → 50%\n\nנקודות זיכוי מפחיתות את המס:\n• גבר: 2.25 נקודות | אשה: 2.75\n• תואר אקדמי: +1 נקודה\n• ילד 0: 2.5 | גיל 1–2: 4.5 | גיל 3: 3.5 | גיל 4–5: 2.5 | גיל 6–17: אמא 2 / אבא 1\n• כל נקודה שווה 250 ₪/חודש\n\nזיכוי חיסכון (סעיף 45א): 35% מהפקדות העובד לפנסיה/גמל, עד הפקדה של 679 ₪ בחודש (7% מ-9,700 ₪) — מופחת מהמס.'
             }} />
           {leadType === 'tax_refund' && <LeadCard offerType="tax_refund" leadMeta={leadMeta} />}
           <ResultRow label="ביטוח לאומי + בריאות" value={R.socialSecurity} isNeg info={{
@@ -196,18 +208,26 @@ export default function ResultsPanel({ result, contract, showAnnual, setShowAnnu
           }} />
           <ResultRow label={`פנסיה עובד (${(contract.pensionEmployee * 100).toFixed(0)}%)`} value={R.pensionDed} isNeg info={{
             title: 'פנסיה — ניכוי עובד',
-            content: `הפרשת העובד לקרן פנסיה: ${(contract.pensionEmployee * 100).toFixed(0)}% מהשכר הפנסיוני.\n\nשכר פנסיוני = שכר יסוד + שעות נוספות (לא כולל קצובות ורכב).\n\nהמעסיק מפריש בנוסף ${(contract.pensionEmployer * 100).toFixed(1)}% — מוצג בשווי הכלכלי.`
+            content: `הפרשת העובד לקרן פנסיה: ${(contract.pensionEmployee * 100).toFixed(0)}% מהשכר הפנסיוני.\n\nשכר פנסיוני = שכר יסוד + שעות נוספות + כוננויות (לא כולל קצובות ורכב).\n\nהמעסיק מפריש בנוסף ${(contract.pensionEmployer * 100).toFixed(1)}% — מוצג בשווי הכלכלי.`
           }} />
           {leadType === 'pension_review' && <LeadCard offerType="pension_review" leadMeta={leadMeta} />}
           <ResultRow label={`קרן השתלמות (${(contract.studyFundEmployee * 100).toFixed(1)}%)`} value={R.studyFundDed} isNeg info={{
             title: 'קרן השתלמות — ניכוי עובד',
-            content: `הפרשת העובד: ${(contract.studyFundEmployee * 100).toFixed(1)}% מהשכר הפנסיוני.\nהמעסיק מפריש: ${(contract.studyFundEmployer * 100).toFixed(1)}%.\n\nהקרן פטורה ממס לאחר 6 שנים (3 שנים לעובדי הוראה).\n\nניתן למשוך לצרכי לימודים לאחר 3 שנים.\n\nהכסף מושקע בשוק ההון ומניב תשואה לאורך השנים.`
+            content: `הפרשת העובד: ${(contract.studyFundEmployee * 100).toFixed(1)}% משכר הבסיס בלבד (אין הפרשה על שעות נוספות וכוננויות).\nהמעסיק מפריש: ${(contract.studyFundEmployer * 100).toFixed(1)}%.\n\nהקרן פטורה ממס לאחר 6 שנים (3 שנים לעובדי הוראה).\n\nניתן למשוך לצרכי לימודים לאחר 3 שנים.\n\nהכסף מושקע בשוק ההון ומניב תשואה לאורך השנים.`
           }} />
           {leadType === 'study_fund' && <LeadCard offerType="study_fund" leadMeta={leadMeta} />}
-          <ResultRow label="דמי ארגון" value={R.unionDues} isNeg info={{
-            title: 'דמי ארגון',
-            content: '50 ₪ לחודש — תשלום קבוע לוועד העובדים/הסתדרות.\n\nמקנה ייצוג בהסכמי שכר קיבוציים, הגנה משפטית, שירותים ורווחה.'
-          }} />
+          {R.gemelDed > 0 && (
+            <ResultRow label={`גמל על החזרי הוצאות (${(R.gemelRate * 100).toFixed(0)}%)`} value={R.gemelDed} isNeg info={{
+              title: 'קופת גמל — החזרי הוצאות',
+              content: `על החזרי הוצאות (קצובת נסיעה, תקן רכב, אש"ל — למעט הגילומים) מופרשים לקופת גמל: 5% מעסיק ו-${(R.gemelRate * 100).toFixed(0)}% עובד (לבחירת העובד, בין 5% ל-7%).`
+            }} />
+          )}
+          <ResultRow label="דמי חבר / טיפול ארגוני" value={R.unionDues} isNeg
+            subValue={R.committeeDues > 0 ? `דמי חבר ${Math.round(R.unionFee).toLocaleString('he-IL')} ₪ + ועד ${Math.round(R.committeeDues).toLocaleString('he-IL')} ₪` : '0.95% מהברוטו, עד תקרת שכר 23,407 ₪'}
+            info={{
+              title: 'דמי חבר / דמי טיפול ארגוני',
+              content: 'דמי חבר בארגון עובדים (או דמי טיפול ארגוני) מנוכים כאחוז מהברוטו — עד 0.95% — ועד תקרת שכר לניכוי (23,407 ₪ מ-1.1.2026).\n\nדמי ועד עובדים מנוכים אף הם באחוזים.\n\nמקנה ייצוג בהסכמי שכר קיבוציים, הגנה משפטית, שירותים ורווחה.'
+            }} />
 
           <div className="border-t border-slate-200 mt-2 pt-2">
             <ResultRow label="סה״כ ניכויים" value={R.totalDeductions} isNeg highlight />
@@ -226,7 +246,7 @@ export default function ResultsPanel({ result, contract, showAnnual, setShowAnnu
         {/* Employer contributions */}
         <div className="mt-6 pt-4 border-t border-slate-100">
           <div className="text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">הפרשות מעסיק (אינן מנוכות)</div>
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
             <div className="bg-blue-50 rounded-lg p-2.5 text-center">
               <div className="text-xs text-blue-600 font-semibold mb-1">פנסיה מעסיק</div>
               <div className="text-base font-bold text-blue-800">{fmt(R.pensionEmployer)} ₪</div>
@@ -236,8 +256,12 @@ export default function ResultsPanel({ result, contract, showAnnual, setShowAnnu
               <div className="text-base font-bold text-purple-800">{fmt(R.studyFundEmployer)} ₪</div>
             </div>
             <div className="bg-orange-50 rounded-lg p-2.5 text-center">
-              <div className="text-xs text-orange-600 font-semibold mb-1">פיצויים (8.33%)</div>
-              <div className="text-base font-bold text-orange-800">{fmt(R.pensionableSalary * 0.0833)} ₪</div>
+              <div className="text-xs text-orange-600 font-semibold mb-1">{`פיצויים (${(R.severanceRate * 100).toFixed(0)}%)`}</div>
+              <div className="text-base font-bold text-orange-800">{fmt(R.severanceEmployer)} ₪</div>
+            </div>
+            <div className="bg-emerald-50 rounded-lg p-2.5 text-center">
+              <div className="text-xs text-emerald-600 font-semibold mb-1">גמל והפרשות נוספות</div>
+              <div className="text-base font-bold text-emerald-800">{fmt(R.otherEmployerContrib)} ₪</div>
             </div>
           </div>
           {R.pensionEmployer > 0 && <LeadCard offerType="pension_review" leadMeta={leadMeta} />}
@@ -296,7 +320,7 @@ export default function ResultsPanel({ result, contract, showAnnual, setShowAnnu
         {/* Employer annual */}
         <div className="mt-4 pt-4 border-t border-slate-100">
           <div className="text-xs font-bold text-slate-500 uppercase tracking-wide mb-3">הפרשות מעסיק שנתיות</div>
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             <div className="bg-blue-50 border border-blue-200 rounded-xl p-3 text-center">
               <div className="text-xs text-blue-600 font-semibold mb-1">פנסיה מעסיק</div>
               <div className="font-extrabold text-blue-800 text-sm">{fmt(R.pensionEmployer * 12)} ₪</div>
@@ -306,8 +330,12 @@ export default function ResultsPanel({ result, contract, showAnnual, setShowAnnu
               <div className="font-extrabold text-purple-800 text-sm">{fmt(R.studyFundEmployer * 12)} ₪</div>
             </div>
             <div className="bg-orange-50 border border-orange-200 rounded-xl p-3 text-center">
-              <div className="text-xs text-orange-600 font-semibold mb-1">פיצויים (8.33%)</div>
-              <div className="font-extrabold text-orange-800 text-sm">{fmt(R.pensionableSalary * 0.0833 * 12)} ₪</div>
+              <div className="text-xs text-orange-600 font-semibold mb-1">{`פיצויים (${(R.severanceRate * 100).toFixed(0)}%)`}</div>
+              <div className="font-extrabold text-orange-800 text-sm">{fmt(R.severanceEmployer * 12)} ₪</div>
+            </div>
+            <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-center">
+              <div className="text-xs text-emerald-600 font-semibold mb-1">גמל והפרשות נוספות</div>
+              <div className="font-extrabold text-emerald-800 text-sm">{fmt(R.otherEmployerContrib * 12)} ₪</div>
             </div>
           </div>
         </div>
@@ -320,7 +348,7 @@ export default function ResultsPanel({ result, contract, showAnnual, setShowAnnu
               <div className="text-xs opacity-60 mt-0.5">ברוטו + כל הפרשות מעסיק</div>
             </div>
             <div className="text-2xl font-extrabold">
-              {fmt((R.totalGross + R.pensionEmployer + R.studyFundEmployer + R.pensionableSalary * 0.0833) * 12)} ₪
+              {fmt((R.totalGross + R.pensionEmployer + R.studyFundEmployer + R.severanceEmployer + R.otherEmployerContrib) * 12)} ₪
             </div>
           </div>
         </div>
