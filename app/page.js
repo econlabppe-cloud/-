@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 import InfoTooltip from '../components/InfoTooltip';
+import NumberField from '../components/NumberField';
 
 // נתוני יישובים מזכים (client-side — לתצוגה בלבד, חישוב נעשה בשרת)
 const LOCALITY_NAMES_CLIENT = [
@@ -148,12 +149,12 @@ function ChildrenInput({ childrenAges, setChildrenAges, gender }) {
         <div className="bg-blue-50 border-2 border-blue-200 rounded-xl p-3 mb-2 flex items-end gap-2">
           <div className="flex-1">
             <label className="text-xs text-slate-600 mb-1 block">גיל הילד (0–18)</label>
-            <input type="number" min="0" max="18" value={newAge} onChange={e => setNewAge(Number(e.target.value))}
+            <NumberField min={0} max={18} value={newAge} onChange={setNewAge}
               className="w-full border-2 border-blue-300 rounded-lg px-3 py-2 text-center font-bold text-lg focus:ring-2 focus:ring-blue-500" />
           </div>
           <div className="w-20">
             <label className="text-xs text-slate-600 mb-1 block">כמות</label>
-            <input type="number" min="1" max="5" value={newCount} onChange={e => setNewCount(Number(e.target.value))}
+            <NumberField min={1} max={5} value={newCount} onChange={setNewCount}
               className="w-full border-2 border-blue-300 rounded-lg px-3 py-2 text-center font-bold text-lg focus:ring-2 focus:ring-blue-500" />
           </div>
           <button onClick={addChild} className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-bold transition-all">✓</button>
@@ -595,14 +596,14 @@ export default function SalaryCalculatorPage() {
                   <div className="grid grid-cols-2 gap-3">
                     <div>
                       <label className="text-xs text-slate-500 mb-1 block">שעות פרמיה</label>
-                      <input type="number" min="0" max="200" value={premiumHours}
-                        onChange={e => setPremHours(Number(e.target.value))}
+                      <NumberField min={0} max={200} value={premiumHours}
+                        onChange={setPremHours}
                         className="w-full border-2 border-slate-200 rounded-xl px-3 py-2 text-center font-bold focus:ring-2 focus:ring-purple-500" />
                     </div>
                     <div>
                       <label className="text-xs text-slate-500 mb-1 block">אחוז פרמיה (%)</label>
-                      <input type="number" min="0" max="100" value={premiumPct}
-                        onChange={e => setPremPct(Number(e.target.value))}
+                      <NumberField min={0} max={100} value={premiumPct}
+                        onChange={setPremPct}
                         className="w-full border-2 border-slate-200 rounded-xl px-3 py-2 text-center font-bold focus:ring-2 focus:ring-purple-500" />
                     </div>
                   </div>
@@ -756,8 +757,8 @@ export default function SalaryCalculatorPage() {
                   <div className="bg-gradient-to-br from-blue-50 to-indigo-50 p-4 rounded-xl border-2 border-blue-200">
                     <label className="text-sm font-semibold text-slate-700 mb-1 block">עלות ביטוח שנתית</label>
                     <p className="text-xs text-slate-500 mb-2">מקיף + חובה — תקרת החזר: 7,000 ₪</p>
-                    <input type="number" min="0" max="7000" value={insuranceCost}
-                      onChange={e => setIns(Math.min(Number(e.target.value), 7000))}
+                    <NumberField min={0} max={7000} value={insuranceCost}
+                      onChange={setIns}
                       className="w-full bg-white border-2 border-blue-300 text-slate-800 py-2.5 px-4 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 font-semibold" />
                     {result && (
                       <div className="flex justify-between items-center mt-2 text-xs text-blue-800 bg-blue-100 rounded-lg px-3 py-1.5">
@@ -768,9 +769,9 @@ export default function SalaryCalculatorPage() {
                   </div>
                   <div className="bg-gradient-to-br from-purple-50 to-violet-50 p-4 rounded-xl border-2 border-purple-200">
                     <label className="text-sm font-semibold text-slate-700 mb-1 block">אגרת רישוי רכב</label>
-                    <p className="text-xs text-slate-500 mb-2">תקרת החזר: 2,326 ₪ לשנה</p>
-                    <input type="number" min="0" max="2326" value={vehicleRegFee}
-                      onChange={e => setRegFee(Math.min(Number(e.target.value), 2326))}
+                    <p className="text-xs text-slate-500 mb-2">תקרת החזר: 2,326 ₪ לשנה (לאחר הפחתת אגרת הרדיו, 135 ₪)</p>
+                    <NumberField min={0} value={vehicleRegFee}
+                      onChange={setRegFee}
                       className="w-full bg-white border-2 border-purple-300 text-slate-800 py-2.5 px-4 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 font-semibold" />
                     {result && (
                       <div className="flex justify-between items-center mt-2 text-xs text-purple-800 bg-purple-100 rounded-lg px-3 py-1.5">
