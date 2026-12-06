@@ -132,6 +132,11 @@ function ChildrenInput({ childrenAges, setChildrenAges, gender }) {
   };
 
   const removeChild = (age) => setChildrenAges(childrenAges.filter(c => c.age !== age));
+  const changeCount = (age, delta) => setChildrenAges(
+    childrenAges
+      .map(c => c.age === age ? { ...c, count: Math.min(5, c.count + delta) } : c)
+      .filter(c => c.count > 0)
+  );
 
   return (
     <div className="mb-4">
@@ -173,6 +178,8 @@ function ChildrenInput({ childrenAges, setChildrenAges, gender }) {
                 <span className="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full font-semibold">
                   {CHILD_POINTS_UI(age) * count} נק׳
                 </span>
+                <button onClick={() => changeCount(age, -1)} aria-label="פחות" className="w-6 h-6 rounded-full bg-white border border-blue-200 text-blue-700 font-bold leading-none">−</button>
+                <button onClick={() => changeCount(age, 1)} aria-label="יותר" className="w-6 h-6 rounded-full bg-white border border-blue-200 text-blue-700 font-bold leading-none">+</button>
                 <button onClick={() => removeChild(age)} className="text-red-400 hover:text-red-600 text-xs font-bold">✕</button>
               </div>
             </div>
@@ -228,6 +235,7 @@ export default function SalaryCalculatorPage() {
     inclCibus: true,
     inclPhone: true,
     gemelEmployeePct: 5,
+    unionMember: true,
   });
 
   // Results

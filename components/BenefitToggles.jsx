@@ -41,6 +41,24 @@ export default function BenefitToggles({ result, toggles, setToggles, hasCar }) 
 
       <div className="flex items-center justify-between p-3 bg-white rounded-lg border-2 border-slate-200">
         <span className="font-medium text-slate-700 inline-flex items-center gap-1.5">
+          חברות בארגון עובדים
+          <InfoTooltip
+            title="דמי חבר / דמי טיפול ארגוני"
+            content={'חבר בהסתדרות: דמי חבר 0.9% מהברוטו.\nלא חבר: דמי טיפול ארגוני 0.75% מהברוטו (במקום עבודה עם הסכם קיבוצי).\n\nהניכוי עד תקרת שכר של 23,407 ₪.'}
+          />
+        </span>
+        <select
+          value={toggles.unionMember === false ? 'no' : 'yes'}
+          onChange={e => setToggles(prev => ({ ...prev, unionMember: e.target.value === 'yes' }))}
+          className="font-bold border border-slate-300 rounded-lg px-2 py-1 bg-white"
+        >
+          <option value="yes">חבר (0.9%)</option>
+          <option value="no">לא חבר (0.75%)</option>
+        </select>
+      </div>
+
+      <div className="flex items-center justify-between p-3 bg-white rounded-lg border-2 border-slate-200">
+        <span className="font-medium text-slate-700 inline-flex items-center gap-1.5">
           גמל על החזרי הוצאות — הפרשת עובד
           <InfoTooltip
             title="גמל על החזרי הוצאות"

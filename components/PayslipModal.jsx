@@ -191,7 +191,7 @@ export default function PayslipModal({ onClose, result, contract, gradeLabel, to
             {R.gemelDed > 0 && (
               <DR name={`גמל על החזרי הוצאות (${(R.gemelRate * 100).toFixed(0)}%)`} pct={(R.gemelRate * 100).toFixed(0)} base="—" total={fmt(R.gemelDed)} />
             )}
-            <DR name="דמי חבר / טיפול ארגוני" pct="0.9" base={`עד ${fmt(Math.min(R.totalGross, 23407))} ₪`} total={fmt(R.unionFee)} />
+            <DR name="דמי חבר / טיפול ארגוני" pct={(R.unionPct * 100).toFixed(2).replace(/0$/, "")} base={`עד ${fmt(Math.min(R.totalGross, 23407))} ₪`} total={fmt(R.unionFee)} />
             {R.committeeDues > 0 && (
               <DR name="דמי ועד עובדים" pct="—" base="—" total={fmt(R.committeeDues)} />
             )}
@@ -236,7 +236,7 @@ export default function PayslipModal({ onClose, result, contract, gradeLabel, to
 
         {/* Disclaimer */}
         <div className="mx-4 mb-3 text-center text-xs text-gray-400 border-t border-gray-200 pt-2">
-          * תלוש זה הוא <strong>סימולציה בלבד</strong> לצרכי תכנון | מבוסס על נתוני 2024–2025
+          * תלוש זה הוא <strong>סימולציה בלבד</strong> לצרכי תכנון | מבוסס על נתוני 2026
         </div>
 
         {/* Actions */}

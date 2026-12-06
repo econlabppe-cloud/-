@@ -52,6 +52,7 @@ export async function POST(request) {
     carEcoType = 'none',
     ashalDays = 0,
     gemelEmployeePct = 5,
+    unionMember = true,
   } = body;
 
   // Validate contractId
@@ -113,6 +114,7 @@ export async function POST(request) {
     carEcoType: ['hybrid','electric','none'].includes(carEcoType) ? carEcoType : 'none',
     ashalDays: Number(ashalDays) || 0,
     // גמל על החזרי הוצאות: 5%–7% עובד (באחוזים שלמים בבקשה)
+    unionMember: unionMember !== false,
     gemelEmployeePct: Math.min(7, Math.max(5, Number(gemelEmployeePct) || 5)) / 100,
   };
 
