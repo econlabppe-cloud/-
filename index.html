@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>סימולטור שכר – כל הדירוגים (סולמות 2006)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap">
+<style>
+:root{--primary:#1F3864;--secondary:#2E75B6;--success:#375623;--warning:#C55A11;--light:#EAF2F8;--border:#D6E2EE;--ink:#1d2433;--muted:#667085;--bg:#F5F7FA}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Heebo',sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
+input[type=range]{direction:ltr;width:100%;accent-color:var(--primary)}
+header{background:var(--primary);color:#fff;padding:20px 28px 16px}
+header h1{margin:0;font-size:23px}
+header p{margin:4px 0 0;opacity:.8;font-size:13px}
+.wrap{max-width:1280px;margin:0 auto;padding:20px;display:grid;grid-template-columns:360px 1fr;gap:20px}
+@media(max-width:920px){.wrap{grid-template-columns:1fr}}
+main,aside{min-width:0}
+.card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin-bottom:16px}
+.card h2{margin:0 0 12px;font-size:16px;color:var(--primary);display:flex;align-items:center;gap:8px}
+.num{background:var(--primary);color:#fff;border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+label.f{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px;font-weight:500}
+select,input[type=number],input[type=text]{font:inherit;width:100%;padding:8px 10px;border:1.5px solid var(--border);border-radius:9px;background:#fff;color:var(--ink)}
+input[type=number]{direction:ltr;text-align:right}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.hint{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.55}
+.sh{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin:12px 0 4px}.sh b{color:var(--primary)}
+.chk{display:flex;align-items:center;gap:8px;font-size:13.5px;margin-top:10px;cursor:pointer}
+.chk input{width:16px;height:16px;accent-color:var(--primary)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+@media(max-width:720px){.kpis{grid-template-columns:1fr 1fr}}
+.kpi{background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px 16px}
+.kpi .l{font-size:12.5px;color:var(--muted)}.kpi .v{font-size:24px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}.kpi .s{font-size:11.5px;color:var(--muted);margin-top:2px}
+.kpi.main{background:var(--primary);border-color:var(--primary);color:#fff}.kpi.main .l,.kpi.main .s{color:#cfdcec}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tabs button{font:inherit;font-size:13.5px;padding:7px 14px;border-radius:20px;border:1.5px solid var(--border);background:#fff;cursor:pointer}
+.tabs button.on{background:var(--secondary);border-color:var(--secondary);color:#fff;font-weight:600}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.slip td{padding:8px 10px;border-bottom:1px solid #eef2f6;font-size:14px}
+.slip td.a{text-align:left;font-weight:600;white-space:nowrap}
+.slip .n{font-size:11.5px;color:var(--muted);margin-right:8px;unicode-bidi:isolate}
+.slip tr.grp td{background:var(--light);font-weight:700;color:var(--primary);font-size:12.5px;padding:6px 10px}
+.slip tr.tot td{background:var(--primary);color:#fff;font-weight:700;font-size:15px}
+.slip tr.alt td{background:#F3F8EE;color:var(--success);font-weight:700}
+.grid td,.grid th{padding:4px 6px;font-size:11.5px;text-align:center;border:1px solid #eef2f6;white-space:nowrap}
+.grid th{background:#fafbfd;position:sticky;top:0;z-index:1}
+.grid td.hl{background:var(--primary);color:#fff;font-weight:700}.grid td.hr{background:#EAF2F8}
+.grid td.na{background:#fafafa}
+.grid tbody tr:hover td{outline:1px solid #cfdcec}
+.scroll{max-height:540px;overflow:auto;border:1px solid #eef2f6;border-radius:10px}
+.career td,.career th{padding:6px 8px;font-size:13px;text-align:center;border-bottom:1px solid #eef2f6}
+.career th{color:var(--muted);font-weight:600;background:#fafbfd;position:sticky;top:0}
+.career tr.ch td{background:#FFF7EE}
+.note{font-size:12.5px;color:var(--muted);line-height:1.7}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:10px;background:var(--light);color:var(--primary);margin-inline-start:6px;font-weight:600}
+.badge.ok{background:#E8F3E1;color:var(--success)}.badge.w{background:#FFF3E6;color:var(--warning)}
+.warn{background:#FFF7EE;border:1px solid #F4D3B5;color:#7a3a0a;border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.6;margin-top:10px}
+.params{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}.params label{font-size:12px;color:var(--muted);display:block;margin:8px 0 3px}
+.legend{display:flex;gap:16px;font-size:12.5px;color:var(--muted);margin-top:4px;flex-wrap:wrap}.legend i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-left:5px;vertical-align:middle}
+.rules li{margin-bottom:6px}
+.small-tbl td,.small-tbl th{padding:6px 10px;border-bottom:1px solid #eef2f6;font-size:13.5px;text-align:right}
+.small-tbl th{background:#fafbfd;color:var(--muted)}
+a{color:var(--secondary)}
+details{border-top:1px solid #eef2f6;padding:8px 0}details summary{cursor:pointer;font-weight:600;color:var(--primary);font-size:13.5px}
+.seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.seg3 button{font:inherit;font-size:12.5px;padding:6px 4px;border:1.5px solid var(--border);background:#fff;border-radius:8px;cursor:pointer}
+.seg3 button.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+.btn{font:inherit;font-size:13px;padding:7px 14px;border-radius:9px;border:1.5px solid var(--secondary);background:#fff;color:var(--secondary);cursor:pointer;font-weight:600}
+.slip tr.sub td{font-weight:700;background:#fafbfd}
+.mselect{display:flex;gap:6px;margin:0 0 10px}.mselect button{font:inherit;font-size:12.5px;padding:5px 10px;border-radius:16px;border:1.5px solid var(--border);background:#fff;cursor:pointer}.mselect button.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+.loading{padding:60px;text-align:center;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <h1>סימולטור שכר – כל הדירוגים</h1>
+  <p>סולמות המשכורת המשולבת מ-1.6.2006 (32 טבלאות) + בניית שכר מלא: תוספות, השלמות מינימום, ש"נ, פרמייה, כוננויות, רכב, הבראה, ביגוד והפרשות מעסיק</p>
+</header>
+<div id="app" class="loading">טוען נתונים…</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>(n<0?'−':'')+Math.abs(Math.round(n)).toLocaleString('he-IL')+' ₪';
+const fmt2=n=>n==null?'–':n.toLocaleString('he-IL',{minimumFractionDigits:2,maximumFractionDigits:2});
+const pct=n=>(n*100).toLocaleString('he-IL',{maximumFractionDigits:2})+'%';
+let D=null;
+const S={t:0,g:0,y:5,pct:100,full:true,tab:'slip',gm:2,pen:'accum',measure:'gross'};
+const SHEKEL16={mahar:437.21, minhali:356.05};
+const QUAL={exact:['מדויק','ok'],ocr:['שחזור מסריקה ±0.01 ₪',''],manual:['הוקלד מהסריקה','ok']};
+const GEN_OK=new Set(['aHid','minhali','mahar','maktzat','maktzat_bitachon']);
+const MAHAR_URL='https://claude.ai/artifact/MnQubzt7WSymx8CNpgJTW1';
+// רמות ניידות – מהקובץ: מכסת ק"מ שנתית והוצאות קבועות ברוטו
+const CAR={"א'":{km:4500,fixed:317,net:159},"ב'":{km:6000,fixed:444,net:238},"ג'":{km:8000,fixed:570,net:318},"ד'":{km:10000,fixed:676,net:387}};
+const WEEKH={social:39,teachers:36,rentgen:35};
+const weekH=t=>t.id.startsWith('nurse')?36:(WEEKH[t.id]??40);
+const MEAS={table:'שכר משולב (טבלה)',base:'שכר שוטף (עד תוספות)',gross:'ברוטו כולל'};
+
+function layout(){
+  $('app').className='';
+  $('app').innerHTML=`
+<div class="wrap">
+<aside>
+  <div class="card">
+    <h2><span class="num">1</span>דירוג</h2>
+    <label class="f">חיפוש</label>
+    <input type="text" id="q" placeholder="למשל: אחיות, 41, מקצ&quot;ט…">
+    <label class="f">דירוג (מס' טבלה בחוזר – שם)</label>
+    <select id="tsel" size="9" style="height:auto"></select>
+    <div class="hint" id="tinfo"></div>
+  </div>
+  <div class="card">
+    <h2><span class="num">2</span>דרגה וותק</h2>
+    <label class="f">דרגה / רמה</label>
+    <select id="gsel"></select>
+    <div class="sh"><span id="ylab">שנות ותק</span><b id="yv"></b></div>
+    <input type="range" id="ysl" min="0" max="40" step="1">
+    <div class="sh"><span>היקף משרה</span><b id="pv"></b></div>
+    <input type="range" id="psl" min="10" max="100" step="5">
+  </div>
+  <div class="card" id="careerCard">
+    <h2><span class="num">3</span>מסלול קידום (לתחזית)</h2>
+    <div class="row">
+      <div><label class="f">דרגת יעד</label><select id="topsel"></select></div>
+      <div><label class="f">חודשים בין דרגות</label><input type="number" id="pace" min="6" max="120" step="6" value="24"></div>
+    </div>
+    <div class="hint">החוזר קובע את סולם השכר ואת תוספת הוותק, אבל לא את קצב הקידום. הקצב כאן הוא הנחה שלך.</div>
+  </div>
+    <div class="card">
+    <h2><span class="num">4</span>שכר מלא – מעבר לשכר המשולב</h2>
+    <label class="chk"><input type="checkbox" id="full" checked> לבנות שכר מלא (תוספות, ש"נ, החזרים, הפרשות)</label>
+    <div id="fullBox">
+      <label class="f">מועד החישוב</label><select id="when"><option value="2601">ינואר 2026 (אחוזית 2024 3.5%, מינימום 6,247.67)</option><option value="2604" selected>אפריל 2026 – נוכחי (5%, 6,443.85)</option><option value="2704">אפריל 2027 (6%)</option></select>
+      <details><summary>תוספות קבועות</summary>
+        <label class="chk"><input type="checkbox" id="on22"> תוספת 22% (הסכם בלתי ייחודיים)</label>
+        <div class="params">
+          <div><label>שיעור 22% / מינימום (₪)</label><div class="row"><input type="number" id="p22" value="22" step="0.5"><input type="number" id="m22" value="714.70" step="0.01"></div></div>
+          <div><label>תוספת 2001 (%)</label><input type="number" id="e01" value="3.6" step="0.01"></div>
+          <div><label>תוספת 2009 (%)</label><input type="number" id="e09" value="5" step="0.01"></div>
+          <div><label>תוספת 2011 (%)</label><input type="number" id="e11" value="7.25" step="0.01"></div>
+          <div><label>אחוזית 2016 (%)</label><input type="number" id="e16" value="3.875" step="0.001"></div>
+          <div><label>שקלית 2016 (₪)</label><input type="number" id="s16" value="0" step="0.01"></div>
+          <div><label>שקלית 2023 (₪)</label><input type="number" id="s23" value="500" step="1"></div>
+          <div><label>אחוזית 2024 (%)</label><input type="number" id="e24" value="5" step="0.5"></div>
+          <div><label>מינימום – רובד ראשון (₪)</label><input type="number" id="mw" value="6443.85" step="0.01"></div>
+          <div><label>מינימום – רובד שני (₪)</label><input type="number" id="mw2" value="5571.75" step="0.01"></div>
+        </div>
+      </details>
+      <details><summary>גמול השתלמות</summary>
+        <div class="seg3" id="gmulSeg"></div>
+        <div class="params">
+          <div><label>גמול א' (₪)</label><input type="number" id="gA" value="328.76" step="0.01"></div>
+          <div><label>גמול ב' מדרגה 41 (₪)</label><input type="number" id="gB41" value="430.86" step="0.01"></div>
+          <div><label>גמול מינהל (₪)</label><input type="number" id="gMin" value="0" step="1"></div>
+          <div><label>גמול ידני (₪, לא מח"ר)</label><input type="number" id="gMan" value="0" step="1"></div>
+        </div>
+        <div class="hint">במח"ר: גמול ב' = גמול א' נוסף; מדרגה 41 – 430.86 ₪; מדרגה 44 – הגבוה מ-430.86 ₪ ל-9% מהשכר המשולב.</div>
+      </details>
+      <details><summary>עבודה נוספת, פרמייה וכוננויות</summary>
+        <div class="params">
+          <div><label>שעות נוספות 125%</label><input type="number" id="h125" value="0" step="1"></div>
+          <div><label>שעות נוספות 150%</label><input type="number" id="h150" value="0" step="1"></div>
+          <div><label>פרמייה (%)</label><input type="number" id="prem" value="0" step="1"></div>
+          <div><label>ימי כוננות בחודש</label><input type="number" id="kon" value="0" step="1"></div>
+          <div><label>שעות בסיס לפרמייה</label><input type="number" id="hBase" value="182" step="1"></div>
+          <div><label>שעות שבועיות (ערך שעה)</label><input type="number" id="wkH" value="40" step="0.5"></div>
+        </div>
+        <div class="hint">ערך שעה = שכר שוטף ÷ שעות חודשיות (שעות שבועיות × 52 ÷ 12; ב-40 שעות = 173.33). ברירת המחדל לפי הדירוג: סוציאליים 39, אחיות ומורים 36, רנטגנאים 35, שאר הדירוגים 40. כוננות = 5.33 שעות ליום כוננות.</div>
+      </details>
+      <details><summary>החזר הוצאות ותשלומים שנתיים</summary>
+        <div class="params">
+          <div><label>רמת ניידות (רכב)</label><select id="car"><option value="">ללא</option><option>א'</option><option selected>ב'</option><option>ג'</option><option>ד'</option></select></div>
+          <div><label>ביטוח רכב – שנתי (₪)</label><input type="number" id="ins" value="6000" step="100"></div>
+          <div><label>אגרת רישוי וטסט – שנתי (₪)</label><input type="number" id="test" value="1700" step="50"></div>
+          <div><label>מחיר לק"מ (הוצאות משתנות)</label><input type="number" id="kmP" value="0.68" step="0.01"></div>
+          <div><label>טלפון סלולרי (₪)</label><input type="number" id="cell" value="0" step="0.1"></div>
+          <div><label>נסיעות – קצובת נסיעה (₪)</label><input type="number" id="bus" value="323" step="1"></div>
+          <div><label>ביגוד</label><select id="cloth"><option value="0">ללא</option><option value="3">רמה 3</option><option value="4">רמה 4</option></select></div>
+          <div><label>ביגוד רמה 3 / רמה 4 (₪ לשנה)</label><div class="row"><input type="number" id="cl3" value="1539"><input type="number" id="cl4" value="2148"></div></div>
+          <div><label>ערך יום הבראה (₪)</label><input type="number" id="havD" value="511.6" step="0.1"></div>
+        </div>
+      </details>
+      <details><summary>הפרשות מעסיק</summary>
+        <div class="seg3" id="penSeg"></div>
+        <div class="params">
+          <div><label>פנסיה (%)</label><input type="number" id="pen" value="7" step="0.5"></div>
+          <div><label>פיצויים (%)</label><input type="number" id="sev" value="6" step="0.33"></div>
+          <div><label>גמל על החזרים – מעסיק / עובד (%)</label><div class="row"><input type="number" id="gml" value="5" step="0.5"><input type="number" id="gmlE" value="5" step="0.5" min="5" max="7"></div></div>
+          <div><label><input type="checkbox" id="gilOn" checked style="width:auto"> גילום רכיבי רכב נטו</label></div>
+          <div><label>קרן השתלמות (%)</label><input type="number" id="kh" value="7.5" step="0.5"></div>
+        </div>
+      </details>
+      <details><summary>מהברוטו לנטו</summary>
+        <div class="params">
+          <div><label>נקודות זיכוי</label><input type="number" id="nz" value="2.25" step="0.25"></div>
+          <div><label>ערך נקודת זיכוי (₪)</label><input type="number" id="nzv" value="242" step="1"></div>
+          <div><label>דמי חבר (% מהברוטו) / תקרה (₪)</label><div class="row"><input type="number" id="dues" value="0.9" step="0.05"><input type="number" id="duesCap" value="23407"></div></div>
+          <div><label>ועד עובדים (₪)</label><input type="number" id="vaad" value="30" step="5"></div>
+          <div><label>הלוואות (₪)</label><input type="number" id="loan" value="0" step="50"></div>
+          <div><label>פנסיה – עובד (%)</label><input type="number" id="penE" value="7" step="0.5"></div>
+          <div><label>קרן השתלמות – עובד (%)</label><input type="number" id="khE" value="2.5" step="0.5"></div>
+          <div><label>דמי ניהול/ניכוי תקציבית (%)</label><input type="number" id="budE" value="2" step="0.5"></div>
+          <div><label>שווי ארוחות (₪)</label><input type="number" id="bMeal" value="600" step="10"></div>
+          <div><label>שי לחג – שווי חודשי (₪)</label><input type="number" id="bGift" value="50" step="5"></div>
+          <div><label>שווי פלאפון (₪)</label><input type="number" id="bPhone" value="40.63" step="1"></div>
+          <div><label>שווי שימוש ברכב (₪)</label><input type="number" id="bCar" value="0" step="50"></div>
+          <div><label>מס שכר – מעסיק (%)</label><input type="number" id="payT" value="0" step="0.5"></div>
+          <div><label>תקרת קה"ש – שכר (₪)</label><input type="number" id="khCap" value="15712" step="1"></div>
+          <div><label>תקרת הפקדת מעסיק לפנסיה (₪)</label><input type="number" id="penCap" value="34423" step="1"></div>
+          <div><label>שכר מזכה לזיכוי פנסיה (₪)</label><input type="number" id="penCr" value="9700" step="100"></div>
+        </div>
+        <details><summary>מדרגות מס, ביטוח לאומי ובריאות 2026</summary>
+          <div class="params">
+            <div><label>מדרגות (₪, חודשי)</label><input type="text" id="brk" value="7010,10060,19000,25100,46690,60131"></div>
+            <div><label>שיעורים (%)</label><input type="text" id="rts" value="10,14,20,31,35,47,50"></div>
+            <div><label>ב"ל עובד מופחת/מלא (%)</label><div class="row"><input type="number" id="blE1" value="1.04" step="0.01"><input type="number" id="blE2" value="7" step="0.01"></div></div>
+            <div><label>בריאות מופחת/מלא (%)</label><div class="row"><input type="number" id="hl1" value="3.23" step="0.01"><input type="number" id="hl2" value="5.17" step="0.01"></div></div>
+            <div><label>ב"ל מעסיק מופחת/מלא (%)</label><div class="row"><input type="number" id="blR1" value="4.51" step="0.01"><input type="number" id="blR2" value="7.6" step="0.01"></div></div>
+            <div><label>סף מופחת / תקרה (₪)</label><div class="row"><input type="number" id="blT" value="7703"><input type="number" id="blCap" value="51910"></div></div>
+          </div>
+        </details>
+      </details>
+      <div class="warn" id="estWarn"></div>
+      <div style="margin-top:8px"><button class="btn" id="fileDemo">טען את הדוגמה מהקובץ שלך</button></div>
+    </div>
+  </div>
+
+</aside>
+<main>
+  <div class="kpis">
+    <div class="kpi main"><div class="l" id="k1l"></div><div class="v" id="k1"></div><div class="s" id="k1s"></div></div>
+    <div class="kpi"><div class="l">שווי שנת ותק נוספת</div><div class="v" id="k2" style="color:var(--success)"></div><div class="s" id="k2s"></div></div>
+    <div class="kpi"><div class="l">שווי עלייה לדרגה הבאה</div><div class="v" id="k3" style="color:var(--secondary)"></div><div class="s" id="k3s"></div></div>
+    <div class="kpi"><div class="l" id="k4l"></div><div class="v" id="k4"></div><div class="s" id="k4s"></div></div>
+  </div>
+  <div class="card" id="story" style="padding:14px 18px;font-size:15.5px;line-height:1.7"></div>
+  <div class="tabs" id="tabs">
+    <button data-t="slip">פירוט שכר</button>
+    <button data-t="career">תחזית קריירה</button>
+    <button data-t="curve">ערך כל שנה</button>
+    <button data-t="grid">טבלה מלאה</button>
+    <button data-t="rules">כללי הדירוג והשכר</button>
+    <button data-t="small">סטודנטים, נוער וכללי</button>
+  </div>
+  <section class="card" id="t-slip"></section>
+  <section class="card" id="t-career"><h2>תחזית שכר לאורך הקריירה</h2><div class="mselect" data-m></div><div class="note" id="cNote"></div><div id="cChart"></div>
+    <div class="legend"><span><i style="background:var(--primary)"></i>לפי המסלול</span><span><i style="background:#98a2b3"></i>ללא קידום (ותק בלבד)</span></div>
+    <div class="scroll" style="margin-top:12px;max-height:380px"><table class="career" id="cTbl"></table></div></section>
+  <section class="card" id="t-curve"><h2>שכר לפי שנות ותק – כל הדרגות</h2><div class="mselect" data-m></div><div class="note">כל קו הוא דרגה; המודגש הוא הדרגה שבחרת.</div><div id="vChart"></div><div class="scroll" style="margin-top:12px;max-height:340px"><table class="career" id="vTbl"></table></div></section>
+  <section class="card" id="t-grid"><h2 id="gTitle"></h2><div class="mselect" data-m></div><div class="note" style="margin-bottom:8px">התא המודגש = הבחירה שלך. לחיצה על תא בוחרת אותו. בשורה התחתונה – שינוי ממוצע בין דרגות; בעמודה השמאלית – שינוי ממוצע בין שנות ותק.</div><div class="scroll"><table class="grid" id="gTbl"></table></div></section>
+  <section class="card" id="t-rules"></section>
+  <section class="card" id="t-small"></section>
+</main>
+</div>`;
+}
+const T=()=>D.tables[S.t];
+const val=(t,yi,gi)=>{const r=t.values[yi];return r?r[gi]:null;};
+const validYears=(t,gi)=>{const ys=[];t.values.forEach((r,i)=>{if(r[gi]!=null)ys.push(i)});return ys;};
+const n=k=>parseFloat($(k).value)||0;
+
+function havraDays(y){ if(y<1) return 0; if(y<=3) return 7; if(y<=10) return 9; if(y<=15) return 10; if(y<=19) return 11; if(y<=24) return 12; return 13; }
+function gmul(t,gi,comb){
+  if(t.id!=='mahar') return n('gMan');
+  const gnum=parseInt(t.cols[gi]); const A=n('gA');
+  if(S.gm===0) return 0; if(S.gm===1) return A;
+  if(gnum>=44) return Math.max(A+n('gB41'), A+0.09*comb);
+  if(gnum>=41) return A+n('gB41');
+  return 2*A;
+}
+// ===== מנוע השכר המלא (לפי עקרונות הקובץ + הסכמים 2023) =====
+function compute(t,yi,gi){
+  const comb=val(t,yi,gi); if(comb==null) return null;
+  const ys=validYears(t,gi); const yesod=val(t,ys[0],gi); const vetek=comb-yesod; const f=S.pct/100;
+  const R={comb,yesod,vetek,f};
+  if(!S.full){ R.base=comb; R.gross=comb; R.cost=comb; return scale(R,f); }
+  const t22 = $('on22').checked ? Math.max(n('p22')/100*comb, n('m22')) : 0;
+  const gm = gmul(t,gi,comb) + n('gMin');
+  const a01 = n('e01')/100*(comb+t22+gm);
+  const a09 = n('e09')/100*(comb+gm+t22+a01);
+  const a11 = n('e11')/100*(comb+t22+a01+gm+a09);
+  const min1 = Math.max(n('mw')-(yesod+t22+gm+a01),0);      // ותק אינו נספר לצורך המינימום
+  const s16 = n('s16');
+  const a16 = n('e16')/100*(comb+t22+a01+gm+a09+a11);
+  const min2 = Math.max(n('mw2')-(yesod+t22+a01+gm+a09+a11+min1+s16+a16),0);
+  const a24 = n('e24')/100*(comb+t22+gm+a01+a09+a11+a16);   // בסיס: רכיבים שהיו קיימים ב-31.12.2022
+  const s23 = n('s23');
+  const base = comb+t22+a01+gm+a09+a11+min1+s16+a16+min2+s23+a24;
+  const hv = base*12/(n('wkH')*52);
+  const o125=n('h125')*hv*1.25, o150=n('h150')*hv*1.5;
+  const prem=(n('hBase')+n('h125')+n('h150'))*n('prem')/100*hv;
+  const kon=n('kon')*5.33*hv;
+  const ot=o125+o150+prem+kon;
+  const cl=CAR[$('car').value]; let carFix=0,carNet=0,carVar=0,carGil=0;
+  if(cl){ carFix=cl.fixed; carNet=cl.net; carVar=n('kmP')*cl.km/12; }
+  const car=carFix+carNet+carVar, ins=n('ins')/12, test=n('test')/12, cell=n('cell'), bus=cl?0:n('bus');   // עם רכב – אין החזר נסיעות
+  const exp=car+ins+test+cell+bus;
+  const yrs=t.years[yi];
+  const clothY = $('cloth').value==='3'?n('cl3'):$('cloth').value==='4'?n('cl4'):0;
+  const cloth=clothY/12, hd=havraDays(yrs), havra=hd*n('havD')/12;
+  const gross=base+ot+exp+cloth+havra;
+  // הפרשות מעסיק
+  const pensBase = comb+t22+a01+gm+a09+a11+min1;   // לפי הקובץ: שכר בסיס עד השלמת מינימום ראשונה (+הבראה)
+  const pp=(n('pen')+n('sev'))/100;
+  const provBase = S.pen==='accum' ? pp*(pensBase+havra) : 0;
+  const provOT = pp*ot;
+  const provExp = n('gml')/100*(S.pen==='accum' ? exp+cloth : exp);
+  const provKH = n('kh')/100*pensBase;
+  const prov=provBase+provOT+provExp+provKH;
+  // ===== ברוטו → נטו =====
+  const f2=S.pct/100;
+  const benefits=n('bMeal')+n('bPhone')+n('bCar')+n('bGift');
+  const br=$('brk').value.split(',').map(Number), rt=$('rts').value.split(',').map(Number);
+  const PB=pensBase*f2, B0=base*f2, HV=havra*f2, OTx=ot*f2, EXx=(S.pen==='accum'?exp+cloth:exp)*f2;
+  const khOver=n('kh')/100*Math.max(0,B0-n('khCap'));
+  const penOver=(n('pen')+n('sev'))/100*Math.max(0,PB-n('penCap'));
+  // ניכויים קבועים שאינם תלויים בגילום
+  const penEmp = S.pen==='accum' ? n('penE')/100*(PB+HV) : 0;
+  const budEmp = S.pen==='budget' ? n('budE')/100*PB : 0;
+  const otEmp = n('penE')/100*OTx;                 // 7% עובד על עבודה נוספת (רובד שני) – גם בתקציבית
+  const gmlEmp = n('gmlE')/100*EXx;                // 5%–7% עובד לגמל על החזרי הוצאות (רובד שלישי)
+  const khEmp=n('khE')/100*PB, vaad=n('vaad'), loan=n('loan');
+  function ded(Gx){
+    const taxable=Gx+benefits+khOver+penOver;
+    let tax=0,prev=0; for(let i=0;i<rt.length;i++){ const top=i<br.length?br[i]:Infinity; if(taxable>prev) tax+=(Math.min(taxable,top)-prev)*rt[i]/100; prev=top; }
+    const dep=penEmp+budEmp+otEmp+gmlEmp;
+    const penCredit=0.35*Math.min(dep, n('penE')/100*n('penCr'));
+    const incomeTax=Math.max(0, tax - n('nz')*n('nzv') - penCredit);
+    const blBase=Math.min(taxable,n('blCap')), lo=Math.min(blBase,n('blT')), hi=Math.max(0,blBase-n('blT'));
+    const blEmp=lo*n('blE1')/100+hi*n('blE2')/100, hlth=lo*n('hl1')/100+hi*n('hl2')/100;
+    const blEr=lo*n('blR1')/100+hi*n('blR2')/100;
+    const dues=n('dues')/100*Math.min(Gx,n('duesCap'));
+    return {taxable,tax,penCredit,incomeTax,blEmp,hlth,blEr,dues,v:incomeTax+blEmp+hlth+dues};
+  }
+  // גילום רכיבי הרכב ה"נטו" (קבועות נטו + משתנות): המעסיק נושא במס ובב"ל שהם מוסיפים
+  const G0=gross*f2, netComp=(carNet+carVar)*f2;
+  let gil=0;
+  if(netComp>0 && $('gilOn').checked){
+    const d0=ded(G0-netComp).v;
+    let lo=0,hi=netComp*3+1;
+    for(let k=0;k<60;k++){ const m=(lo+hi)/2; if(ded(G0+m).v-d0<m) hi=m; else lo=m; }
+    gil=(lo+hi)/2;
+  }
+  carGil=gil/(f2||1);
+  const G=G0+gil, D=ded(G);
+  const {taxable,tax,penCredit,incomeTax,blEmp,hlth,blEr,dues}=D;
+  const net=G-incomeTax-blEmp-hlth-penEmp-budEmp-otEmp-gmlEmp-khEmp-dues-vaad-loan;
+  const payTax=n('payT')/100*G;
+  window.__R=R; R.N={benefits,khOver,penOver,taxable,taxGross:tax,penCredit,incomeTax,blEmp,hlth,blEr,penEmp,budEmp,otEmp,gmlEmp,khEmp,dues,vaad,loan,net,payTax,gil,G,bMeal:n('bMeal'),bPhone:n('bPhone'),bCar:n('bCar')};
+  Object.assign(R,{t22,gm,a01,a09,a11,min1,s16,a16,min2,s23,a24,base,hv,o125,o150,prem,kon,ot,carFix,carVar,carGil,car,carNet,ins,test,cell,bus,exp,cloth,havra,hd,gross:gross+carGil,provBase,provOT,provExp,provKH,prov,cost:gross+carGil+prov});
+  R.costX=true;
+  return scale(R,f);
+}
+function scale(R,f){
+  const keep=new Set(['f','hd','hv','car','carFix','carNet','carVar','carGil','ins','test','cell','bus','exp']);
+  // רכיבי שכר יחסיים למשרה; החזרי הוצאות לא; ערך שעה לא תלוי משרה
+  const out={...R};
+  for(const k in R){ if(typeof R[k]==='number' && !keep.has(k)) out[k]=R[k]*f; }
+  if(S.full){ out.gross=out.base+out.ot+out.exp+out.cloth+out.havra+(out.carGil||0); out.cost=out.gross+out.prov+(R.N?R.N.blEr+R.N.payTax:0); out.net=R.N?R.N.net:null; }
+  return out;
+}
+const M=(r)=>r==null?null:(S.measure==='table'?r.comb:S.measure==='base'?(r.base??r.comb):r.gross);
+
+function fillTables(){
+  const q=($('q').value||'').trim();
+  const opts=D.tables.map((t,i)=>({i,t})).filter(o=>!q||o.t.name.includes(q)||String(o.t.page)===q||o.t.cols.includes(q)||(o.t.group||'').includes(q));
+  $('tsel').innerHTML=opts.map(o=>`<option value="${o.i}" ${o.i===S.t?'selected':''}>${String(o.t.page).padStart(2,'0')} · ${o.t.name}</option>`).join('');
+}
+function segs(){
+  const mk=(id,opts,key)=>{ $(id).innerHTML=opts.map(([v,l])=>`<button data-v="${v}" class="${S[key]===v?'on':''}">${l}</button>`).join('');
+    $(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{ S[key]=isNaN(+b.dataset.v)?b.dataset.v:+b.dataset.v; segs(); calc(); }); };
+  mk('gmulSeg',[[0,'ללא גמול'],[1,"גמול א'"],[2,"גמולים א'+ב'"]],'gm');
+  mk('penSeg',[['accum','פנסיה צוברת'],['budget','פנסיה תקציבית']],'pen');
+  document.querySelectorAll('[data-m]').forEach(el=>{ el.innerHTML=Object.entries(MEAS).filter(([k])=>S.full||k==='table').map(([k,l])=>`<button data-k="${k}" class="${S.measure===k?'on':''}">${l}</button>`).join('');
+    el.querySelectorAll('button').forEach(b=>b.onclick=()=>{S.measure=b.dataset.k; segs(); calc();}); });
+}
+function onTable(keep){
+  const t=T();
+  if(!keep){S.g=Math.min(Math.floor(t.cols.length/3),t.cols.length-1);S.y=Math.min(5,t.years.length-1);}
+  $('gsel').innerHTML=t.cols.map((c,i)=>`<option value="${i}" ${i===S.g?'selected':''}>${c}</option>`).join('');
+  $('topsel').innerHTML=t.cols.map((c,i)=>`<option value="${i}">${c}</option>`).join('');
+  $('topsel').value=Math.min(t.cols.length-1,S.g+6);
+  $('ysl').max=t.years.length-1;$('ysl').value=S.y;
+  $('ylab').textContent=t.rowname||'שנות ותק';
+  const q=QUAL[t.quality];
+  $('tinfo').innerHTML=`<span class="badge">${t.group||''}</span><span class="badge ${q[1]}">${q[0]}</span><br>${t.elig||''}`+(t.id==='mahar'?`<br><a href="${MAHAR_URL}" target="_blank">לסימולטור המח"ר המפורט ←</a>`:'');
+  $('s16').value = SHEKEL16[t.id]??0;
+  $('on22').checked = (t.id==='mahar'||t.id==='minhali');
+  $('gMin').value = t.id==='minhali'?315:0;
+  $('wkH').value = weekH(t);
+  $('estWarn').innerHTML = GEN_OK.has(t.id)
+    ? 'עקרונות הבנייה (סדר התוספות, בסיסי החישוב, השלמות המינימום, ערך שעה, ש"נ, החזרים והפרשות) נלקחו מקובץ הסימולטור שהעלית. תוספות 2023–2024 נוספו מעבר לקובץ. '+(SHEKEL16[t.id]!=null?'השקלית 2016 – לפי חוזר הממונה לינואר 2026.':'את השקלית 2016 של הדירוג לא אימתתי – הזן אותה מחוזר הממונה.')
+    : 'לדירוג הזה יש הסכמי שכר ייחודיים (רופאים, אחיות, עובדי הוראה, עובדים סוציאליים, מקצועות הבריאות ועוד). מבנה התוספות הכללי מוצג כקירוב בלבד.';
+  $('careerCard').style.display = t.id==='research_high' ? 'none':'';
+}
+
+function calc(){
+  const t=T();
+  $('fullBox').style.display=S.full?'':'none';
+  if(!S.full && S.measure!=='table') S.measure='table';
+  $('yv').textContent=t.years[S.y]; $('pv').textContent=S.pct+'%';
+  if(val(t,S.y,S.g)==null){ const ys=validYears(t,S.g); if(ys.length){S.y=ys.reduce((a,b)=>Math.abs(b-S.y)<Math.abs(a-S.y)?b:a);$('ysl').value=S.y;$('yv').textContent=t.years[S.y];} }
+  const r=compute(t,S.y,S.g), rY=compute(t,S.y+1,S.g), rG=S.g+1<t.cols.length?compute(t,S.y,S.g+1):null;
+  const key=S.full?'gross':'comb';
+  $('k1l').textContent=S.full?'ברוטו כולל לחודש':'שכר משולב (טבלה 2006)';
+  $('k1').textContent=fmt(r[key]);
+  $('k1s').textContent=`${t.cols[S.g]} · ${(t.rowname||'ותק')} ${t.years[S.y]} · ${S.pct}% משרה`+(S.full?` · שוטף ${fmt(r.base)}`:'');
+  $('k2').textContent=rY?'+'+fmt(rY[key]-r[key]):'–';
+  $('k2s').textContent=rY?`+${pct(rY[key]/r[key]-1)} · ${S.full?'על הברוטו הכולל':'על השכר המשולב'}`:'סוף הסולם';
+  $('k3').textContent=rG?'+'+fmt(rG[key]-r[key]):'–';
+  $('k3s').textContent=rG?`+${pct(rG[key]/r[key]-1)} · לדרגה ${t.cols[S.g+1]}`:'דרגה עליונה בטבלה';
+  if(S.full){ $('k4l').textContent='נטו לבנק'; $('k4').textContent=fmt(r.N.net); $('k4s').textContent=`${pct(r.N.net/r.gross)} מהברוטו · עלות מעסיק ${fmt(r.cost)}`; }
+  else { $('k4l').textContent='מתוכו תוספת ותק'; $('k4').textContent=fmt(r.vetek); $('k4s').textContent=`${pct(r.comb/r.yesod-1)} מעל שכר הבסיס`; }
+  renderStory(t,r,rY,rG);
+  renderSlip(t,r,rY,rG);
+  segs();
+  if(S.tab==='career') renderCareer(t);
+  if(S.tab==='curve') renderCurve(t);
+  if(S.tab==='grid') renderGrid(t);
+  if(S.tab==='rules') renderRules(t);
+  if(S.tab==='small') renderSmall();
+}
+
+let SAVED=null;
+function renderStory(t,r,rY,rG){
+  const d=(a,b)=>{const x=a-b;return `<b style="color:${x>=0?'var(--success)':'var(--warning)'}">${x>=0?'+':''}${fmt(x)}</b>`;};
+  let h;
+  if(S.full){
+    h=`<b>${t.name}</b>, דרגה <b>${t.cols[S.g]}</b>, ${t.years[S.y]} שנות ותק, ${S.pct}% משרה: ברוטו <b>${fmt(r.gross)}</b>, נטו לבנק <b style="color:var(--success)">${fmt(r.N.net)}</b>, ועלות למעסיק <b>${fmt(r.cost)}</b>.`;
+    if(rY) h+=` שנה נוספת שווה ${fmt(rY.gross-r.gross)} ברוטו`; if(rG) h+=`${rY?', ו':' '}עלייה לדרגה ${t.cols[S.g+1]} שווה ${fmt(rG.gross-r.gross)}.`;
+  } else h=`<b>${t.name}</b>, דרגה <b>${t.cols[S.g]}</b>, ${t.years[S.y]} שנות ותק: שכר משולב (טבלה 2006) <b>${fmt(r.comb)}</b>.`;
+  h+=`<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn" id="saveSc">שמור כתרחיש להשוואה</button>`;
+  if(SAVED&&S.full) h+=`<span class="note">מול "${SAVED.label}": ברוטו ${d(r.gross,SAVED.gross)} · נטו ${d(r.N.net,SAVED.net)} · עלות מעסיק ${d(r.cost,SAVED.cost)}</span> <button class="btn" id="clrSc">נקה</button>`;
+  h+='</div>';
+  $('story').innerHTML=h;
+  $('saveSc').onclick=()=>{ if(!S.full) return; SAVED={label:`${t.cols[S.g]} · ותק ${t.years[S.y]}`,gross:r.gross,net:r.N.net,cost:r.cost}; calc(); };
+  if($('clrSc')) $('clrSc').onclick=()=>{SAVED=null;calc();};
+}
+function rowsHtml(L){return L.map(([c,l,a,nt])=>c==='grp'?`<tr class="grp"><td colspan="2">${l}</td></tr>`:`<tr class="${c}"><td><span>${l}</span>${nt?`<bdi class="n">${nt}</bdi>`:''}</td><td class="a">${typeof a==='number'?fmt2(a)+' ₪':a}</td></tr>`).join('');}
+function renderSlip(t,r,rY,rG){
+  const L=[['grp','שכר משולב – טבלה בתוקף מ-1.6.2006'],
+    ['', t.id==='research_high'?'שכר משולב תחילי':'שכר יסוד (ותק 0)', r.yesod, t.cols[S.g]],
+    ['', t.id==='research_high'?'שכר קידום':'תוספת ותק', r.vetek, r.yesod?pct(r.comb/r.yesod-1):''],
+    ['sub','שכר משולב', r.comb, S.pct<100?S.pct+'% משרה':'']];
+  if(S.full){
+    const nz=(row)=>Math.abs(row[2])>0.004;
+    L.push(['grp','תוספות ונלווים קבועים'],
+      ...[['','תוספת 22% (בלתי ייחודיים)',r.t22,`הגבוה מ-${$('p22').value}% מהמשולב ל-${$('m22').value} ₪`],
+      ['','גמול השתלמות',r.gm,''],
+      ['','תוספת 2001',r.a01,`${$('e01').value}% × (משולב + 22% + גמול)`],
+      ['','תוספת 2009',r.a09,`${$('e09').value}% × (משולב + גמול + 22% + 2001)`],
+      ['','תוספת 2011',r.a11,`${$('e11').value}% × (הבסיס הקודם + 2009)`],
+      ['','השלמה לשכר מינימום – רובד ראשון',r.min1,'מינימום פחות יסוד, 22%, גמול ו-2001 (ללא ותק)'],
+      ['','תוספת שקלית 2016',r.s16,''],
+      ['','תוספת אחוזית 2016',r.a16,`${$('e16').value}% × (משולב + כל התוספות האחוזיות)`],
+      ['','השלמה – רובד שני (מינימום הסכמי)',r.min2,''],
+      ['','תוספת שקלית 2023',r.s23,'מעבר לקובץ – הסכם מסגרת 2023'],
+      ['','תוספת אחוזית 2024',r.a24,`${$('e24').value}% – מעבר לקובץ`]].filter(nz),
+      ['tot','שכר שוטף (עד תוספות)',r.base,`ערך שעה ${fmt2(r.hv)} ₪`]);
+    const ot=[['','שעות נוספות 125%',r.o125,`${$('h125').value} ש' × ערך שעה × 1.25`],['','שעות נוספות 150%',r.o150,`${$('h150').value} ש' × ערך שעה × 1.5`],
+      ['','פרמייה',r.prem,`(${$('hBase').value} + ש"נ) × ${$('prem').value}% × ערך שעה`],['','כוננויות',r.kon,`${$('kon').value} ימים × 5.33 × ערך שעה`]].filter(nz);
+    if(ot.length) L.push(['grp','עבודה נוספת'],...ot);
+    const ex=[['','רכב שרות (הוצאות קבועות)',r.carFix,`רמה ${$('car').value}`],['','הוצאות רכב קבועות – נטו',r.carNet,''],['','רכב – הוצאות משתנות',r.carVar,`${$('kmP').value} ₪ × ק"מ שנתי ÷ 12`],['','גילום רכיבי רכב נטו',r.carGil,'המס וב"ל על הקבועות נטו והמשתנות – על חשבון המעסיק'],
+      ['','ביטוח רכב',r.ins,'שנתי ÷ 12'],['','אגרת רישוי וטסט',r.test,'שנתי ÷ 12'],['','טלפון סלולרי',r.cell,''],['','קצובת נסיעה',r.bus,'323 = חופשי ארצי משולב רכבת עד 40 ק"מ · לא משולם כשיש רכב']].filter(nz);
+    if(ex.length) L.push(['grp','החזר הוצאות'],...ex);
+    const ann=[['','ביגוד',r.cloth,'שנתי ÷ 12'],['','הבראה',r.havra,`${r.hd} ימים × ${$('havD').value} ₪ ÷ 12`]].filter(nz);
+    if(ann.length) L.push(['grp','תשלומים שנתיים (בפריסה חודשית)'],...ann);
+    L.push(['tot','ברוטו כולל לחודש',r.gross,`${fmt(r.gross*12)} לשנה`],
+      ['grp','ניכויי עובד'],
+      ...[['','דמי חבר',-r.N.dues,`${n('dues')}% עד תקרה ${fmt(n('duesCap'))} ₪`],['','ועד עובדים',-r.N.vaad,''],['','הלוואות',-r.N.loan,'']].filter(nz),
+      ['grp','מיסים'],
+      ['','מס הכנסה',-r.N.incomeTax,`על הכנסה חייבת ${fmt(r.N.taxable)} · אחרי ${n('nz')} נק' זיכוי${r.N.penCredit?' וזיכוי פנסיה '+fmt(r.N.penCredit):''}`],
+      ['','ביטוח לאומי',-r.N.blEmp,''],['','מס בריאות',-r.N.hlth,''],
+      ['grp','חיסכון'],
+      ...[['','קרן פנסיה – עובד',-r.N.penEmp,`${n('penE')}%`],['','פנסיה – עובד על עבודה נוספת',-r.N.otEmp,`${n('penE')}%`],['','קופת גמל – עובד על החזרי הוצאות',-r.N.gmlEmp,`${n('gmlE')}%`],['','קרן השתלמות – עובד',-r.N.khEmp,`${n('khE')}%`],['','דמי ניהול – פנסיה תקציבית',-r.N.budEmp,`${n('budE')}%`]].filter(nz),
+      ['tot','נטו לבנק',r.N.net,pct(r.N.net/r.gross)+' מהברוטו'],
+      ['grp','הטבות בעין (שווי – חייב במס, לא משולם)'],
+      ...[['','ארוחות',r.N.bMeal,''],['','פלאפון',r.N.bPhone,''],['','שי לחג',n('bGift'),'600 ₪ לשנה ÷ 12'],['','שימוש ברכב',r.N.bCar,''],['','הפרשות קה"ש מעל תקרה',r.N.khOver,`שכר מעל ${n('khCap')} ₪`],['','הפרשות פנסיה מעל תקרה',r.N.penOver,`שכר מעל ${n('penCap')} ₪`]].filter(nz),
+      ['grp',`הפרשות מעסיק – ${S.pen==='accum'?'פנסיה צוברת':'פנסיה תקציבית'}`],
+      ...[['','פנסיה ופיצויים על שכר בסיס + הבראה',r.provBase,`${n('pen')}% + ${n('sev')}%`],['','פנסיה ופיצויים על עבודה נוספת',r.provOT,''],
+       ['','קופת גמל על החזר הוצאות',r.provExp,`${n('gml')}%`],['','קרן השתלמות',r.provKH,`${n('kh')}% משכר הבסיס`]].filter(nz),
+      ['','ביטוח לאומי – מעסיק',r.N.blEr,''],...(r.N.payTax?[['','מס שכר',r.N.payTax,`${n('payT')}%`]]:[]),
+      ['alt','עלות מעסיק לחודש',r.cost,`${fmt(r.cost*12)} לשנה`]);
+  }
+  L.push(['grp','שווי התקדמות'+(S.full?' (על הברוטו הכולל)':'')],
+    ['','שנת ותק נוספת', rY?(S.full?rY.gross-r.gross:rY.comb-r.comb):'–', rY?pct((S.full?rY.gross/r.gross:rY.comb/r.comb)-1):''],
+    ['','דרגה אחת מעלה (אותו ותק)', rG?(S.full?rG.gross-r.gross:rG.comb-r.comb):'–', rG?pct((S.full?rG.gross/r.gross:rG.comb/r.comb)-1):'']);
+  $('t-slip').innerHTML=`<h2>${t.name} – דרגה ${t.cols[S.g]}</h2><table class="slip">${rowsHtml(L)}</table>`+
+    (S.full?`<div class="note" style="margin-top:8px">רכיבים שערכם אפס לא מוצגים. מס הכנסה, ביטוח לאומי ובריאות לפי פרמטרי 2026. זיכוי פנסיה: 35% מהפקדת העובד עד תקרת שכר מזכה.</div>`:'');
+}
+function lineChart(series,xs){
+  const W=Math.max(560,($('t-'+S.tab).clientWidth||760)-40),H=280,pl=64,pr=16,pt=14,pb=32;
+  const all=series.flatMap(s=>s.v.filter(x=>x!=null)); const maxY=Math.max(...all)*1.05,minY=Math.min(...all)*0.95;
+  const X=i=>pl+(W-pl-pr)*(xs.length<2?0:i/(xs.length-1)),Y=v=>pt+(H-pt-pb)*(1-(v-minY)/(maxY-minY));
+  const span=maxY-minY, step=[250,500,1000,2000,2500,5000].find(s=>span/s<=7)||10000;
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" style="direction:ltr">`;
+  for(let v=Math.ceil(minY/step)*step;v<=maxY;v+=step) s+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#eef2f6"/><text x="${pl-6}" y="${Y(v)+4}" font-size="11" fill="#667085" text-anchor="end">${v.toLocaleString('he-IL')}</text>`;
+  const every=Math.ceil(xs.length/12); xs.forEach((x,i)=>{ if(i%every===0||i===xs.length-1) s+=`<text x="${X(i)}" y="${H-12}" font-size="11" fill="#667085" text-anchor="middle">${x}</text>`; });
+  series.forEach(se=>{ let d='',pen=false; se.v.forEach((v,i)=>{ if(v==null){pen=false;return;} d+=(pen?'L':'M')+X(i).toFixed(1)+','+Y(v).toFixed(1)+' '; pen=true; });
+    s+=`<path d="${d}" fill="none" stroke="${se.c}" stroke-width="${se.w||1.5}"/>`;
+    if(se.dots) se.v.forEach((v,i)=>{ if(v!=null) s+=`<circle cx="${X(i)}" cy="${Y(v)}" r="${se.dots}" fill="${se.c}"><title>${se.name||''} · ${xs[i]}: ${fmt2(v)} ₪</title></circle>`; }); });
+  return s+'</svg>';
+}
+function renderCareer(t){
+  if(t.id==='research_high'){ $('cNote').textContent='בטבלה זו השורות הן שנות שהייה בדרגה – ראה "ערך כל שנה".'; $('cChart').innerHTML=''; $('cTbl').innerHTML=''; return; }
+  const top=Math.max(S.g,+$('topsel').value), pace=Math.max(1,parseInt($('pace').value)||24);
+  const out=[]; let g=S.g,m=0;
+  for(let yi=S.y; yi<t.years.length; yi++){
+    const r=compute(t,yi,g); if(!r) break;
+    const fl=compute(t,yi,S.g);
+    out.push({y:t.years[yi],g:t.cols[g],v:M(r),flat:M(fl),ch:out.length&&out[out.length-1].g!==t.cols[g]});
+    m+=12; while(g<top && m>=pace){ g++; m-=pace; }
+  }
+  $('cNote').textContent=`${MEAS[S.measure]} · מתחיל ב-${t.cols[S.g]} עם ${t.years[S.y]} שנות ותק, עולה דרגה כל ${pace} חודשים עד ${t.cols[top]}. ללא הסכמי שכר עתידיים.`;
+  $('cChart').innerHTML=lineChart([{v:out.map(o=>o.flat),c:'#98a2b3'},{v:out.map(o=>o.v),c:'#1F3864',w:2.5,dots:2.5}],out.map(o=>o.y));
+  $('cTbl').innerHTML='<tr><th>ותק</th><th>דרגה</th><th>'+MEAS[S.measure]+'</th><th>שינוי משנה קודמת</th><th>פער מול ללא קידום</th></tr>'+out.map((o,i)=>`<tr class="${o.ch?'ch':''}"><td>${o.y}</td><td>${o.g}</td><td><b>${fmt2(o.v)}</b></td><td>${i?('+'+fmt(o.v-out[i-1].v)):'–'}</td><td>${fmt(o.v-o.flat)}</td></tr>`).join('');
+}
+function matrix(t){ return t.values.map((row,yi)=>row.map((v,gi)=>v==null?null:M(compute(t,yi,gi)))); }
+function renderCurve(t){
+  const X=matrix(t);
+  const series=t.cols.map((c,gi)=>({v:X.map(r=>r[gi]),c:gi===S.g?'#1F3864':'#c7d2e3',w:gi===S.g?3:1.2,dots:gi===S.g?2.5:0,name:c}));
+  series.push(series.splice(S.g,1)[0]);
+  $('vChart').innerHTML=lineChart(series,t.years);
+  const col=X.map(r=>r[S.g]); const b=col.find(x=>x!=null);
+  $('vTbl').innerHTML=`<tr><th>${t.rowname||'שנת ותק'}</th><th>${MEAS[S.measure]} (${t.cols[S.g]})</th><th>שווי השנה</th><th>% השנה</th><th>מצטבר</th></tr>`+
+    col.map((v,i)=>{ if(v==null) return ''; const p=col[i-1]; return `<tr class="${i===S.y?'ch':''}"><td>${t.years[i]}</td><td><b>${fmt2(v)}</b></td><td>${p!=null?'+'+fmt2(v-p):'–'}</td><td>${p!=null?pct(v/p-1):'–'}</td><td>${pct(v/b-1)}</td></tr>`;}).join('');
+}
+function renderGrid(t){
+  const X=matrix(t);
+  $('gTitle').textContent=`${t.name} – ${MEAS[S.measure]} (עמוד ${t.page})`;
+  const avg=a=>{const v=a.filter(x=>x!=null&&isFinite(x));return v.length?v.reduce((x,y)=>x+y,0)/v.length:null;};
+  let h=`<thead><tr><th>${t.rowname||'ותק'}</th>`+t.cols.map(c=>`<th>${c}</th>`).join('')+'<th>Δ שנה ממוצע</th></tr></thead><tbody>';
+  X.forEach((r,i)=>{ const dy=avg(r.map((v,j)=>v!=null&&X[i-1]&&X[i-1][j]!=null?v/X[i-1][j]-1:null));
+    h+=`<tr><th>${t.years[i]}</th>`+r.map((v,j)=>`<td data-y="${i}" data-g="${j}" class="${v==null?'na':(i===S.y&&j===S.g?'hl':(i===S.y||j===S.g?'hr':''))}">${v==null?'':fmt2(v)}</td>`).join('')+`<th>${dy!=null?pct(dy):''}</th></tr>`; });
+  const dg=t.cols.map((c,j)=>j===0?null:avg(X.map(r=>r[j]!=null&&r[j-1]!=null?r[j]/r[j-1]-1:null)));
+  h+=`<tr><th>Δ דרגה</th>`+dg.map(v=>`<th>${v!=null?pct(v):''}</th>`).join('')+'<th></th></tr>';
+  $('gTbl').innerHTML=h+'</tbody>';
+  $('gTbl').querySelectorAll('td[data-y]').forEach(td=>td.onclick=()=>{ if(td.classList.contains('na'))return; S.y=+td.dataset.y; S.g=+td.dataset.g; $('gsel').value=S.g; $('ysl').value=S.y; calc(); });
+}
+function renderRules(t){
+  const it=[];
+  if(t.seniority&&t.seniority.length) it.push(`<b>תוספת ותק:</b> ${t.seniority.map(s=>`שנה ${s.from_year}–${s.to_year}: ${s.pct}% לשנה`).join('; ')} – מצטבר, על השכר של השנה הקודמת.`);
+  if(t.seniority_shekel) it.push('<b>תוספת ותק בשקלים:</b> '+Object.entries(t.seniority_shekel).map(([k,v])=>`${k} – ${v} ₪`).join('; ')+'.');
+  (t.notes||[]).forEach(x=>it.push(x));
+  if(t.elig) it.push(`<b>מי בדירוג:</b> ${t.elig}`);
+  const q=QUAL[t.quality]; it.push(`<b>איכות הנתונים:</b> ${q[0]}.`);
+  const P=[
+   '<b>שכר משולב</b> = שכר יסוד (ותק 0) + תוספת ותק, מטבלת 2006.',
+   '<b>תוספת 22% (הסכם בלתי ייחודיים)</b> = הגבוה מבין 22% מהשכר המשולב ל-700 ₪.',
+   '<b>תוספת 2001 (3.6%)</b> על משולב + 22% + גמול השתלמות. (הערה בקובץ: בפועל עד דרגה 39+ בלבד; בקובץ חושבה לכל הדרגות.)',
+   '<b>תוספת 2009 (5%)</b> על משולב + גמול + 22% + 3.6%. <b>תוספת 2011 (7.25%)</b> על כל הקודמים + 5%.',
+   '<b>השלמה לשכר מינימום – רובד ראשון</b> = מינימום חוקי פחות (שכר יסוד + 22% + גמול + 3.6%). תוספת הוותק אינה נספרת.',
+   '<b>תוספת 2016</b>: שקלית לפי דירוג, ואחוזית 3.875% על משולב + כל התוספות האחוזיות + גמול.',
+   '<b>השלמה – רובד שני</b> = מינימום הסכמי פחות כל הרכיבים מלבד ותק.',
+   '<b>2023–2024</b> (לא בקובץ): שקלית 2023 ואחוזית 2024 על כל הרכיבים שהיו ב-31.12.2022 (ללא השקלית 2016).',
+   '<b>ערך שעה</b> = שכר שוטף ÷ שעות חודשיות לפי הדירוג (40 שעות שבועיות = 173.33 בחודש; בקובץ המקורי 42.5). <b>ש"נ</b>: 125% / 150% מערך השעה. <b>פרמייה</b> = (182 + ש"נ) × שיעור × ערך שעה (תקשי"ר 27.871–27.872). <b>כוננות</b> = 5.33 שעות ליום.',
+   '<b>רכב</b> (הוראה 13.4.1 בתכ"ם): הוצאות קבועות לפי רמת ניידות + משתנות 0.68 ₪ לק"מ × מכסה חודשית; 30% מהמשתנות הם גילום מס. ביטוח (עד 7,000 ₪) וטסט – בפריסה ל-12.',
+   '<b>הבראה</b> (תקשי"ר 28.2): 7 ימים בשנים 1–3, 9 בשנים 4–10, 10 בשנים 11–15, 11 בשנים 16–19, 12 בשנים 20–24, 13 מהשנה ה-25. <b>ביגוד</b>: רמה 3 עד דרגה 16 במנהלי (ומקבילות), רמה 4 מדרגה 17.',
+   '<b>צריך עיון:</b> בתלושים מופיע רכיב "הפחתה פנסיונית" (כ-2.6%- מהשכר המשולב) ו"הפחתה על עבודה נוספת". הם לא מחושבים בסימולטור עד שיתברר הכלל.',
+   '<b>הפרשות</b> (הוראה 13.7.2 בתכ"ם): צוברת – 7% פנסיה + 6% פיצויים על שכר הבסיס (עד השלמת המינימום) והבראה, ועל ש"נ; 5% גמל על החזרים וביגוד; 7.5% קרן השתלמות על שכר הבסיס. 2.33% פיצויים לא מופרשים בשוטף. תקציבית – רק על ש"נ, החזרים וקרן השתלמות.'];
+  $('t-rules').innerHTML=`<h2>כללי הדירוג – ${t.name}</h2><ul class="note rules">${it.map(i=>`<li>${i}</li>`).join('')}</ul>
+   <h2 style="margin-top:18px">עקרונות בניית השכר המלא (מקובץ הסימולטור שלך)</h2><ul class="note rules">${P.map(i=>`<li>${i}</li>`).join('')}</ul>
+   <div class="warn">שיעורי התוספות, סדר הבסיסים, ערכי הרכב והביגוד נלקחו מהקובץ שלך ואפשר לעדכן אותם בפאנל. ערך יום ההבראה ושכר המינימום עודכנו ל-2026.</div>`;
+}
+function renderSmall(){
+  let h='<h2>סטודנטים, מתמחים, נוער ונתונים כלליים</h2>';
+  D.small.forEach(s=>{ h+=`<h3 style="font-size:14.5px;color:var(--primary);margin:18px 0 6px">${s.name} <span class="badge">עמוד ${s.page} · ${s.unit}</span></h3>
+    <table class="small-tbl"><tr><th></th>${s.cols.map(c=>`<th>${c}</th>`).join('')}</tr>${s.rows.map((r,i)=>`<tr><td><b>${r}</b></td>${s.values[i].map(v=>`<td>${v==null?'–':fmt2(v)}</td>`).join('')}</tr>`).join('')}</table>${(s.notes||[]).map(x=>`<div class="note">${x}</div>`).join('')}`; });
+  h+=`<h3 style="font-size:14.5px;color:var(--primary);margin:18px 0 6px">כללי – קצובות וניכויים <span class="badge">עמוד 35</span></h3><table class="small-tbl">${D.general.items.map(([k,v])=>`<tr><td style="width:34%"><b>${k}</b></td><td>${v}</td></tr>`).join('')}</table>`;
+  $('t-small').innerHTML=h;
+}
+function setTab(tab){S.tab=tab; document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab)); ['slip','career','curve','grid','rules','small'].forEach(x=>$('t-'+x).style.display=x===tab?'':'none'); calc();}
+function fileDemo(){
+  S.t=D.tables.findIndex(t=>t.id==='mahar'); fillTables(); onTable(false);
+  S.g=D.tables[S.t].cols.indexOf('40'); $('gsel').value=S.g; S.y=15; $('ysl').value=15; S.pct=100; $('psl').value=100; S.gm=0;
+  const set={on22:true,mw:4953.3,mw2:5300,s16:372.87,s23:0,e24:0,h125:20,h150:10,prem:20,kon:3,car:"ג'",ins:2500,test:1200,cell:48.6,bus:128.26,cloth:'4',havD:432,wkH:42.5};
+  for(const k in set){ const el=$(k); if(el.type==='checkbox') el.checked=set[k]; else el.value=set[k]; }
+  S.pen='accum'; calc();
+}
+function init(){
+  layout();
+  S.t=D.tables.findIndex(t=>t.id==='mahar');
+  $('psl').value=S.pct;
+  fillTables(); onTable(false);
+  $('q').oninput=fillTables;
+  $('tsel').onchange=()=>{S.t=+$('tsel').value; onTable(false); calc();};
+  $('gsel').onchange=()=>{S.g=+$('gsel').value; if(+$('topsel').value<S.g) $('topsel').value=S.g; calc();};
+  $('ysl').oninput=()=>{S.y=+$('ysl').value; calc();};
+  $('psl').oninput=()=>{S.pct=+$('psl').value; calc();};
+  $('full').onchange=()=>{S.full=$('full').checked; if(S.full&&S.measure==='table') S.measure='gross'; calc();};
+  document.querySelectorAll('#fullBox input, #fullBox select, #topsel, #pace').forEach(el=>{ el.addEventListener('input',calc); el.addEventListener('change',calc); });
+  $('fileDemo').onclick=fileDemo;
+  $('when').addEventListener('change',()=>{ const W={'2601':[3.5,6247.67],'2604':[5,6443.85],'2704':[6,6443.85]}[$('when').value]; $('e24').value=W[0]; $('mw').value=W[1]; calc(); });
+  document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
+  window.addEventListener('resize',()=>calc());
+  setTab('slip');
+}
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;init();}).catch(e=>{$('app').textContent='שגיאה בטעינת הנתונים: '+e;});
+</script>
+</body>
+</html>
