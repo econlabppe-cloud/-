@@ -223,10 +223,10 @@ export default function ResultsPanel({ result, contract, showAnnual, setShowAnnu
             }} />
           )}
           <ResultRow label="דמי חבר / טיפול ארגוני" value={R.unionDues} isNeg
-            subValue={R.committeeDues > 0 ? `דמי חבר ${Math.round(R.unionFee).toLocaleString('he-IL')} ₪ + ועד ${Math.round(R.committeeDues).toLocaleString('he-IL')} ₪` : '0.95% מהברוטו, עד תקרת שכר 23,407 ₪'}
+            subValue={R.committeeDues > 0 ? `דמי חבר ${Math.round(R.unionFee).toLocaleString('he-IL')} ₪ + ועד ${Math.round(R.committeeDues).toLocaleString('he-IL')} ₪` : '0.9% מהברוטו, עד תקרת שכר 23,407 ₪'}
             info={{
               title: 'דמי חבר / דמי טיפול ארגוני',
-              content: 'דמי חבר בארגון עובדים (או דמי טיפול ארגוני) מנוכים כאחוז מהברוטו — עד 0.95% — ועד תקרת שכר לניכוי (23,407 ₪ מ-1.1.2026).\n\nדמי ועד עובדים מנוכים אף הם באחוזים.\n\nמקנה ייצוג בהסכמי שכר קיבוציים, הגנה משפטית, שירותים ורווחה.'
+              content: 'דמי חבר בארגון עובדים (או דמי טיפול ארגוני) מנוכים כאחוז מהברוטו — כ-0.9% (דמי חבר; דמי טיפול ארגוני 0.75%) — ועד תקרת שכר לניכוי (23,407 ₪ מ-1.1.2026).\n\nדמי ועד עובדים מנוכים אף הם באחוזים.\n\nמקנה ייצוג בהסכמי שכר קיבוציים, הגנה משפטית, שירותים ורווחה.'
             }} />
 
           <div className="border-t border-slate-200 mt-2 pt-2">

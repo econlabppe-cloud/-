@@ -191,7 +191,7 @@ export default function PayslipModal({ onClose, result, contract, gradeLabel, to
             {R.gemelDed > 0 && (
               <DR name={`גמל על החזרי הוצאות (${(R.gemelRate * 100).toFixed(0)}%)`} pct={(R.gemelRate * 100).toFixed(0)} base="—" total={fmt(R.gemelDed)} />
             )}
-            <DR name="דמי חבר / טיפול ארגוני" pct="0.95" base={`עד ${fmt(Math.min(R.totalGross, 23407))} ₪`} total={fmt(R.unionFee)} />
+            <DR name="דמי חבר / טיפול ארגוני" pct="0.9" base={`עד ${fmt(Math.min(R.totalGross, 23407))} ₪`} total={fmt(R.unionFee)} />
             {R.committeeDues > 0 && (
               <DR name="דמי ועד עובדים" pct="—" base="—" total={fmt(R.committeeDues)} />
             )}
